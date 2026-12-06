@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kronologi Perjalanan Taif</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+/* VOICE: tenang, hormat, jelas untuk jemaah dewasa & warga emas
+   IDEA: peta laluan musafir — Makkah → Taif → Qarn → Nakhlah → Hira' → Makkah
+   PICTURE: laluan skematik SVG dengan stesen bernombor yang sepadan dengan garis masa
+   COLOUR and TYPE: zamrud AtTartil + emas; Amiri untuk Arab, Source Serif/Sans untuk teks
+   LAYOUT: jalur tajuk zamrud, peta, garis masa bernombor, pengajaran, muhasabah, rujukan */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbf8f1,#0d1715);--card:light-dark(#ffffff,#15221f);--ink:light-dark(#1d2321,#ece6d6);
+ --soft:light-dark(#4d5753,#b9b3a3);--em:#0f3d36;--em2:light-dark(#0f3d36,#7fc4b4);--gold:#b8892c;
+ --gold2:light-dark(#8a6216,#e2bf72);--line:light-dark(#e4dccb,#2a3a36);--vine:light-dark(#6b2d5c,#d9a3cb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.65 "Source Sans 3",Amiri,system-ui,sans-serif;overflow-x:clip}
+.ar{font-family:Amiri,"Traditional Arabic",serif;direction:rtl;font-size:1.55em;line-height:1.9}
+h1,h2,h3{font-family:"Source Serif 4",Amiri,Georgia,serif;text-wrap:balance;margin:0}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}
+.in{max-width:1000px;margin:0 auto}
+/* bahasa: CSS sahaja, mesra WhatsApp */
+#l-ms,#l-en{position:absolute;opacity:0;pointer-events:none}
+#l-en:checked~.wrap .ms{display:none}#l-ms:checked~.wrap .en{display:none}
+.lang{display:inline-flex;border:1.5px solid var(--gold);border-radius:999px;overflow:hidden;margin-top:18px}
+.lang label{padding:10px 20px;min-height:44px;cursor:pointer;color:#f3ead2;font-weight:600}
+#l-ms:checked~.wrap .lang label[for=l-ms],#l-en:checked~.wrap .lang label[for=l-en]{background:var(--gold);color:#13201d}
+#l-ms:focus-visible~.wrap .lang label[for=l-ms],#l-en:focus-visible~.wrap .lang label[for=l-en]{outline:3px solid #fff;outline-offset:-3px}
+header{background:var(--em);color:#f3ead2}
+header .brand{font-size:15px;color:#e2bf72;font-weight:600}
+header h1{font-size:clamp(32px,5.4vw,50px);line-height:1.08;margin:10px 0 8px;color:#fff}
+header p{margin:0;max-width:62ch;color:#d9d2bd}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.map{background:#123f38;border-radius:18px;padding:10px;border:1px solid #2c5a52}
+.map svg{width:100%;height:auto;display:block}
+.map small{display:block;color:#bfb9a5;font-size:15px;padding:4px 8px}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);background:var(--card);border-bottom:1px solid var(--line)}
+nav.scroll a{flex:none;color:var(--em2);text-decoration:none;font-weight:600;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:15px}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+h2{font-size:clamp(26px,3.4vw,34px);color:var(--em2);margin-bottom:14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.tag{display:inline-block;font-size:15px;font-weight:700;padding:3px 10px;border-radius:6px;border:1.5px solid}
+.t-s{color:var(--em2);border-color:var(--em2)}.t-r{color:var(--gold2);border-color:var(--gold2)}
+.t-k{color:var(--vine);border-color:var(--vine)}.t-i{color:var(--soft);border-color:var(--soft)}.t-t{color:light-dark(#2f6fa3,#8cc0ea);border-color:light-dark(#2f6fa3,#8cc0ea)}
+ol.tl{list-style:none;margin:0;padding:0;position:relative}
+ol.tl::before{content:"";position:absolute;left:23px;top:8px;bottom:8px;width:3px;background:var(--line)}
+.st{position:relative;padding:0 0 26px 66px}
+.st .n{position:absolute;left:0;top:0;width:49px;height:49px;border-radius:50%;background:var(--em);color:#fff;display:grid;place-items:center;font-weight:700;font-size:19px;border:3px solid var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.when{font-weight:700;color:var(--gold2);font-size:15px}
+.card h3{font-size:22px;margin:2px 0 8px;line-height:1.25}
+.card p{margin:8px 0}
+.quote{border-inline-start:4px solid var(--gold);padding:6px 14px;margin:12px 0;background:light-dark(#faf4e4,#1b2a26);border-radius:0 8px 8px 0}
+.quote .ar{margin:0}.quote .tr{color:var(--soft);font-style:italic;margin:4px 0 0}
+.nb{white-space:nowrap}
+.src{font-size:15.5px;color:var(--soft);border-top:1px dashed var(--line);margin-top:12px;padding-top:8px}
+.note{background:light-dark(#f6eef4,#2a1d27);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:16px}
+.trip{background:light-dark(#eaf3f0,#14302b);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.les{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.les b{display:block;font-family:"Source Serif 4",serif;font-size:19px;color:var(--em2);margin-bottom:4px}
+.dark{background:var(--em);color:#f3ead2}.dark h2{color:#e2bf72}
+.dark li{margin:8px 0}
+.muh{font-family:"Source Serif 4",serif;font-size:21px;line-height:1.5;max-width:60ch}
+.refs li{margin:6px 0;font-size:16px}
+footer{text-align:center;font-size:15px;color:var(--soft)}
+footer .vis{font-family:"Source Serif 4",serif;font-size:20px;color:var(--em2);margin:6px 0}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.st{padding-left:58px}.st .n{width:42px;height:42px;font-size:17px}ol.tl::before{left:20px}body{font-size:17px}}
+@media print{nav.scroll,.lang{display:none}}
+</style>
+</head>
+<body>
+<input type="radio" name="lang" id="l-ms" checked><input type="radio" name="lang" id="l-en">
+<div class="wrap">
+
+<header class="band"><div class="in hero">
+ <div>
+  <div class="brand">AtTartil Quranic Institute · Umrah Sirah Bumi Wahyu · KU7 Dis/Dec 2026</div>
+  <h1><span class="ms">Kronologi Perjalanan Nabi ﷺ ke Taif</span><span class="en">The Prophet's ﷺ Journey to Taif: A Timeline</span></h1>
+  <p class="ms">Tahun ke-10 kenabian. Dari Makkah ke Taif dan kembali — disusun daripada sumber asal: Sahih <span class="nb">al-Bukhari</span>, Sirah Ibn Hisyam, <span class="nb">al-Tabaqat</span> Ibn Sa'd dan Ansab <span class="nb">al-Asyraf</span> <span class="nb">al-Baladhuri</span>. Bacaan untuk jemaah sebelum kita tiba di Taif, 8 Disember 2026.</p>
+  <p class="en">The 10th year of prophethood. From Makkah to Taif and back — compiled from primary sources: Sahih <span class="nb">al-Bukhari</span>, Ibn Hisham's Sirah, Ibn Sa'd's <span class="nb">al-Tabaqat</span> and <span class="nb">al-Baladhuri's</span> Ansab <span class="nb">al-Ashraf</span>. Reading for our group before we reach Taif on 8 December 2026.</p>
+  <div class="lang" role="group" aria-label="Bahasa / Language"><label for="l-ms">Bahasa Melayu</label><label for="l-en">English</label></div>
+ </div>
+ <figure class="map" style="margin:0">
+  <svg viewBox="0 0 520 330" role="img" aria-label="Peta laluan skematik / schematic route map">
+   <defs><linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f6f66"/><stop offset="1" stop-color="#1c4a43"/></linearGradient></defs>
+   <g fill="url(#mt)" stroke="#5f8f85" stroke-width="1"><path d="M370 150 L405 92 L432 128 L455 80 L500 150 Z"/><path d="M330 150 L360 112 L392 150 Z"/></g>
+   <path d="M70 245 C150 230 230 205 300 180 S410 160 430 158" fill="none" stroke="#e2bf72" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+   <path d="M430 168 C400 215 340 240 300 238 C250 236 210 250 175 236 C140 222 110 200 98 180 C92 205 80 228 70 245" fill="none" stroke="#f3ead2" stroke-width="3" stroke-linecap="round"/>
+   <g font-family="Source Sans 3,sans-serif" font-size="21" font-weight="700">
+    <circle cx="70" cy="245" r="10" fill="#b8892c" stroke="#fff" stroke-width="2"/><text x="40" y="276" fill="#fff">Makkah</text>
+    <circle cx="430" cy="160" r="10" fill="#b8892c" stroke="#fff" stroke-width="2"/><text x="410" y="198" fill="#fff">Taif</text>
+    <circle cx="300" cy="238" r="8" fill="#0f3d36" stroke="#e2bf72" stroke-width="2.5"/><text x="248" y="268" fill="#e2bf72">Qarn al-Tha'alib</text>
+    <circle cx="175" cy="236" r="8" fill="#0f3d36" stroke="#e2bf72" stroke-width="2.5"/><text x="148" y="262" fill="#e2bf72">Nakhlah</text>
+    <circle cx="98" cy="180" r="8" fill="#0f3d36" stroke="#e2bf72" stroke-width="2.5"/><text x="60" y="160" fill="#e2bf72">Hira'</text>
+   </g>
+   <g font-family="Source Sans 3,sans-serif" font-size="17" fill="#cfc8b2"><text x="190" y="176" transform="rotate(-12 190 176)">pergi · going</text><text x="330" y="292">pulang · return</text></g>
+  </svg>
+  <small><span class="ms">Peta skematik, bukan mengikut skala atau kedudukan tepat.</span><span class="en">Schematic map, not to scale or exact position.</span></small>
+ </figure>
+</div></header>
+
+<nav class="scroll" aria-label="Bahagian"><a href="#garis"><span class="ms">Garis masa</span><span class="en">Timeline</span></a><a href="#pelajaran"><span class="ms">Pengajaran</span><span class="en">Lessons</span></a><a href="#soalan"><span class="ms">Soalan & Muhasabah</span><span class="en">Questions & Muhasabah</span></a><a href="#tindakan"><span class="ms">Di Taif</span><span class="en">At Taif</span></a><a href="#rujukan"><span class="ms">Rujukan</span><span class="en">References</span></a></nav>
+
+<section class="band" id="garis"><div class="in">
+ <h2><span class="ms">Garis Masa</span><span class="en">Timeline</span></h2>
+ <div class="legend">
+  <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span>
+  <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span>
+  <span class="tag t-k"><span class="ms">Perbezaan riwayat</span><span class="en">Differing reports</span></span>
+  <span class="tag t-i"><span class="ms">Kesimpulan (bukan nas)</span><span class="en">Inference</span></span>
+  <span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+ </div>
+ <ol class="tl">
+
+ <li class="st"><span class="n">1</span><div class="card">
+  <div class="when"><span class="ms">Tahun ke-10 kenabian (±619 M, anggaran)</span><span class="en">10th year of prophethood (c. 619 CE, approximate)</span></div>
+  <h3><span class="ms">Dua kehilangan: Abu Talib dan Khadijah</span><span class="en">Two losses: Abu Talib and Khadijah</span></h3>
+  <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span>
+  <p class="ms">Abu Talib dan Khadijah wafat; menurut satu riwayat Ibn Sa'd, jarak antara keduanya sebulan lima hari. Selepas Abu Talib wafat, Quraisy menyakiti Nabi ﷺ lebih daripada sebelumnya. Tahun ini kemudian dikenali sebagai <i>'Am <span class="nb">al-Huzn</span></i> (Tahun Dukacita) — nama ini dinukil dalam kitab-kitab kemudian (antaranya daripada Tha'lab).</p>
+  <p class="en">Abu Talib and Khadijah passed away; one report in Ibn Sa'd puts a month and five days between them. After Abu Talib's death, Quraysh harmed the Prophet ﷺ more than ever before. The year later became known as <i>'Am <span class="nb">al-Huzn</span></i> (the Year of Sorrow) — a name transmitted in later works (among them from Tha'lab).</p>
+  <div class="src">Ibn Sa'd, <span class="nb">al-Tabaqat</span> (Dar Sadir) 1/211 · Ibn Hisyam, <span class="nb">al-Sirah</span> (tahqiq <span class="nb">al-Saqqa</span>) 1/419 · Ibn Sidah, <span class="nb">al-Muhkam</span> 3/225</div>
+ </div></li>
+
+ <li class="st"><span class="n">2</span><div class="card">
+  <div class="when"><span class="ms">Akhir Syawal, tahun ke-10 kenabian</span><span class="en">Late Shawwal, 10th year of prophethood</span></div>
+  <h3><span class="ms">Berangkat ke Taif mencari pembela</span><span class="en">Setting out to Taif in search of support</span></h3>
+  <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span> <span class="tag t-k"><span class="ms">Perbezaan riwayat</span><span class="en">Differing reports</span></span>
+  <p class="ms">Baginda ﷺ keluar ke Taif untuk meminta <i>nusrah</i> (pertolongan) dan <i>man'ah</i> (perlindungan) daripada kabilah Thaqif, dengan harapan mereka menerima risalah. Al-Baladhuri: keluar ketika tinggal tiga malam lagi bulan Syawal.</p>
+  <p class="en">He ﷺ went out to Taif to seek <i>nusrah</i> (support) and <i>man'ah</i> (protection) from the tribe of Thaqif, hoping they would accept the message. Al-Baladhuri: he left with three nights of Shawwal remaining.</p>
+  <div class="note"><span class="ms"><b>Perbezaan riwayat:</b> Ibn Ishaq (dalam Ibn Hisyam) menyebut baginda keluar <i>"seorang diri"</i> (<bdi class="ar" style="font-size:1.2em">وَحْدَهُ</bdi>); Ibn Sa'd (dan <span class="nb">al-Baladhuri</span>) menyebut baginda ditemani <b>Zaid bin Harithah</b>.</span><span class="en"><b>Differing reports:</b> Ibn Ishaq (in Ibn Hisham) says he went <i>"alone"</i> (<bdi class="ar" style="font-size:1.2em">وَحْدَهُ</bdi>); Ibn Sa'd (and <span class="nb">al-Baladhuri</span>) say he was accompanied by <b>Zayd ibn Harithah</b>.</span></div>
+  <div class="src">Ibn Hisyam 1/419 · Ibn Sa'd 1/211 · <span class="nb">al-Baladhuri</span>, Ansab <span class="nb">al-Asyraf</span> (Dar <span class="nb">al-Fikr</span>) 1/273–274</div>
+ </div></li>
+
+ <li class="st"><span class="n">3</span><div class="card">
+  <div class="when"><span class="ms">Setibanya di Taif</span><span class="en">On arrival in Taif</span></div>
+  <h3><span class="ms">Tiga pembesar Thaqif menolak</span><span class="en">Three leaders of Thaqif refuse</span></h3>
+  <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span>
+  <p class="ms">Baginda menemui tiga bersaudara, pemimpin Thaqif: <b>'Abd Yalil, Mas'ud dan Habib</b>, anak-anak 'Amr bin 'Umair. Ketiga-tiganya menolak dengan kata-kata yang menyakitkan. Baginda hanya meminta: <i>"Oleh kerana kamu telah berbuat begitu, rahsiakanlah tentangku"</i> — supaya kaumnya di Makkah tidak bertambah berani menyakitinya.</p>
+  <p class="en">He met three brothers, the leaders of Thaqif: <b>'Abd Yalil, Mas'ud and Habib</b>, sons of 'Amr ibn 'Umayr. All three refused with hurtful words. He only asked: <i>"Since you have done this, keep it secret about me"</i> — so that his people in Makkah would not be emboldened against him.</p>
+  <div class="quote"><p class="ar">وَقَالَ الْآخَرُ: أَمَا وَجَدَ اللَّهُ أَحَدًا يُرْسِلُهُ غَيْرَكَ!</p><p class="tr"><span class="ms">"Yang seorang lagi berkata: Tidakkah Allah menemui orang lain untuk diutus selain engkau!"</span><span class="en">"Another said: Could Allah find no one to send but you!"</span></p></div>
+  <div class="note"><span class="ms">Dalam Sahih <span class="nb">al-Bukhari</span>, Nabi ﷺ menyebut nama <b>Ibn 'Abd Yalil bin 'Abd Kulal</b> — nasab yang berbeza daripada riwayat Ibn Ishaq. Kedua-duanya dikekalkan seperti dalam sumber.</span><span class="en">In Sahih <span class="nb">al-Bukhari</span> the Prophet ﷺ names <b>Ibn 'Abd Yalil ibn 'Abd Kulal</b> — a lineage different from Ibn Ishaq's report. Both are kept as the sources give them.</span></div>
+  <div class="src">Ibn Hisyam 1/419 (sanad: Ibn Ishaq ← Yazid bin Ziyad ← Muhammad bin Ka'b <span class="nb">al-Qurazi</span>) · <span class="nb">al-Bukhari</span> no. 3231</div>
+ </div></li>
+
+ <li class="st"><span class="n">4</span><div class="card">
+  <div class="when"><span class="ms">Sepuluh hari di Taif (menurut Ibn Sa'd)</span><span class="en">Ten days in Taif (according to Ibn Sa'd)</span></div>
+  <h3><span class="ms">Berdakwah, dihalau dan dilontar batu</span><span class="en">Calling, driven out and stoned</span></h3>
+  <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span>
+  <p class="ms">Menurut Ibn Sa'd, baginda tinggal sepuluh hari dan menemui setiap pembesar mereka. Mereka berkata: <i>"Keluarlah dari negeri kami"</i>, lalu menghasut orang-orang bodoh mereka melontar batu sehingga kedua kaki baginda berdarah. Zaid melindungi baginda dengan tubuhnya sehingga kepalanya luka. Ibn Ishaq menyebut hamba-hamba dan orang-orang bodoh mencaci dan menjerit kepadanya sehingga orang ramai berkumpul.</p>
+  <p class="en">According to Ibn Sa'd he stayed ten days, meeting every one of their nobles. They said, <i>"Leave our land,"</i> and set their foolish ones on him, throwing stones until both his feet bled. Zayd shielded him with his own body until his head was wounded. Ibn Ishaq mentions slaves and fools insulting and shouting at him until a crowd gathered.</p>
+  <div class="src">Ibn Sa'd 1/212 · Ibn Hisyam 1/420</div>
+ </div></li>
+
+ <li class="st"><span class="n">5</span><div class="card">
+  <div class="when"><span class="ms">Ketika meninggalkan Taif</span><span class="en">Leaving Taif</span></div>
+  <h3><span class="ms">Di bawah pohon anggur kebun 'Utbah dan Syaibah: doa rintihan</span><span class="en">Under a grapevine in the orchard of 'Utbah and Shaybah: the supplication</span></h3>
+  <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span>
+  <p class="ms">Baginda terpaksa berlindung di sebuah kebun milik 'Utbah dan Syaibah, anak-anak Rabi'ah, lalu duduk di bawah teduhan pokok anggur. Setelah tenang, baginda berdoa (menurut riwayat Ibn Ishaq):</p>
+  <p class="en">He was forced into an orchard belonging to 'Utbah and Shaybah, the sons of Rabi'ah, and sat in the shade of a grapevine. Once calm, he supplicated (according to Ibn Ishaq's report):</p>
+  <div class="quote"><p class="ar">اللَّهُمَّ إلَيْكَ أَشْكُو ضَعْفَ قُوَّتِي، وَقِلَّةَ حِيلَتِي، وَهَوَانِي عَلَى النَّاسِ، يَا أَرْحَمَ الرَّاحِمِينَ، أَنْتَ رَبُّ الْمُسْتَضْعَفِينَ، وَأَنْتَ رَبِّي، إلَى مَنْ تَكِلُنِي؟ إلَى بَعِيدٍ يَتَجَهَّمُنِي؟ أَمْ إلَى عَدُوٍّ مَلَّكْتَهُ أَمْرِي؟ إنْ لَمْ يَكُنْ بِكَ عَلَيَّ غَضَبٌ فَلَا أُبَالِي، وَلَكِنَّ عَافِيَتَكَ هِيَ أَوْسَعُ لِي ... لَكَ الْعُتْبَى حَتَّى تَرْضَى، وَلَا حَوْلَ وَلَا قُوَّةَ إلَّا بِكَ</p>
+  <p class="tr"><span class="ms">"Ya Allah, kepada-Mu aku mengadu lemahnya kekuatanku, sedikitnya dayaku dan hinanya aku di mata manusia ... Kepada siapa Engkau serahkan aku? Kepada orang jauh yang bermuka masam terhadapku, atau kepada musuh yang Engkau kuasakan atas urusanku? Jika Engkau tidak murka kepadaku, aku tidak peduli; namun 'afiyah-Mu (perlindungan dan kesejahteraan-Mu) lebih luas bagiku ... Kepada-Mu aku memohon keredaan sehingga Engkau reda; tiada daya dan kekuatan melainkan dengan-Mu." (terjemahan maksud)</span><span class="en">"O Allah, to You I complain of my weakness, my lack of means and my lowliness before people ... To whom will You entrust me? To a distant one who glowers at me, or to an enemy You have given power over my affair? If You are not angry with me, I do not care; but Your 'afiyah (safekeeping) is more ample for me ... To You I [seek to] make amends until You are pleased; there is no might nor power except through You." (meaning translation)</span></p></div>
+  <div class="src">Ibn Hisyam 1/420 · <span class="nb">al-Tabarani</span>, <span class="nb">al-Mu'jam</span> <span class="nb">al-Kabir</span> 14/139 · <span class="nb">al-Kala'i</span>, <span class="nb">al-Iktifa'</span> 1/247 (nota pentahqiq / editor's note)</div>
+ </div></li>
+
+ <li class="st"><span class="n">6</span><div class="card">
+  <div class="when"><span class="ms">Di kebun yang sama</span><span class="en">In the same orchard</span></div>
+  <h3><span class="ms">'Addas dan setangkai anggur</span><span class="en">'Addas and a bunch of grapes</span></h3>
+  <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span>
+  <p class="ms">Hati 'Utbah dan Syaibah tersentuh kerana pertalian kerabat; mereka menyuruh hamba Nasrani mereka, <b>'Addas</b>, membawa anggur. Baginda menyebut <i>"Bismillah"</i> lalu makan. 'Addas hairan — kalimah itu tidak diucapkan oleh penduduk negeri itu. Dia berasal dari Ninawa. Baginda bersabda: <i>"Dari negeri lelaki soleh, Yunus bin Matta ... Dia saudaraku; dia seorang nabi dan aku seorang nabi."</i> 'Addas lalu mencium kepala, tangan dan kaki baginda.</p>
+  <p class="en">'Utbah and Shaybah were moved by ties of kinship and sent their Christian slave <b>'Addas</b> with grapes. He said <i>"Bismillah"</i> and ate. 'Addas was surprised — the people of that land did not say such words. He was from Nineveh. The Prophet ﷺ said: <i>"From the town of the righteous man, Yunus son of Matta ... He is my brother; he was a prophet and I am a prophet."</i> 'Addas then kissed his head, hands and feet.</p>
+  <div class="quote"><p class="ar">ذَاكَ أَخِي، كَانَ نَبِيًّا وَأَنَا نَبِيٌّ</p></div>
+  <div class="src">Ibn Hisyam 1/421</div>
+ </div></li>
+
+ <li class="st"><span class="n">7</span><div class="card">
+  <div class="when"><span class="ms">Dalam perjalanan pulang — Qarn <span class="nb">al-Tha'alib</span></span><span class="en">On the way back — Qarn <span class="nb">al-Tha'alib</span></span></div>
+  <h3><span class="ms">Jibril dan Malaikat Gunung: "Bahkan aku berharap ..."</span><span class="en">Jibril and the Angel of the Mountains: "Rather, I hope ..."</span></h3>
+  <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span>
+  <p class="ms">'Aisyah bertanya: adakah hari yang lebih berat daripada Uhud? Baginda menjawab, yang paling berat ialah ketika menawarkan dirinya kepada Ibn 'Abd Yalil; baginda berjalan dalam kesedihan dan tidak sedar kecuali setelah sampai di <b>Qarn <span class="nb">al-Tha'alib</span></b>. Jibril menyerunya dari awan bahawa Allah telah mengutus Malaikat Gunung, lalu malaikat itu memberi salam dan menawarkan untuk menghimpit mereka dengan <i><span class="nb">al-Akhsyabain</span></i> (dua gunung Makkah). Baginda menjawab:</p>
+  <p class="en">'A'ishah asked: was there a day harder than Uhud? He said the hardest was when he offered himself to Ibn 'Abd Yalil; he walked on in grief and did not come to himself until he was at <b>Qarn <span class="nb">al-Tha'alib</span></b>. Jibril called him from a cloud, saying Allah had sent him the Angel of the Mountains, who then greeted him and offered to crush them between <i><span class="nb">al-Akhshabayn</span></i> (the two mountains of Makkah). He replied:</p>
+  <div class="quote"><p class="ar">بَلْ أَرْجُو أَنْ يُخْرِجَ اللَّهُ مِنْ أَصْلَابِهِمْ مَنْ يَعْبُدُ اللَّهَ وَحْدَهُ، لَا يُشْرِكُ بِهِ شَيْئًا</p><p class="tr"><span class="ms">"Bahkan aku berharap Allah mengeluarkan daripada keturunan mereka orang yang menyembah Allah semata-mata dan tidak menyekutukan-Nya dengan sesuatu pun."</span><span class="en">"Rather, I hope that Allah will bring forth from their descendants people who worship Allah alone, associating nothing with Him."</span></p></div>
+  <div class="trip"><span class="ms"><b>Untuk jemaah:</b> Qarn <span class="nb">al-Tha'alib</span> dikenal pasti oleh sebahagian ulama, antaranya Ibn Qurqul, sebagai <b>Qarn <span class="nb">al-Manazil</span></b>, miqat ahli Najd (<i>Matali' <span class="nb">al-Anwar</span></i> 4/85). Miqat inilah yang kita lalui dari arah Taif; insya-Allah di miqat inilah kita berniat ihram — di tempat Nabi ﷺ memilih harapan, bukan pembalasan.</span><span class="en"><b>For our group:</b> some scholars, among them Ibn Qurqul, identify Qarn <span class="nb">al-Tha'alib</span> as <b>Qarn <span class="nb">al-Manazil</span></b>, the miqat of the people of Najd (<i>Matali' <span class="nb">al-Anwar</span></i> 4/85). This is the miqat we pass coming from Taif; in sha' Allah this is where we make our intention for ihram — where the Prophet ﷺ chose hope over revenge.</span> <span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span></div>
+  <div class="src"><span class="nb">al-Bukhari</span>, Kitab Bad' <span class="nb">al-Khalq</span>, no. 3231 (ed. <span class="nb">al-Sultaniyyah</span>; no. 3059 ed. <span class="nb">al-Bugha</span>) · Muslim, Kitab <span class="nb">al-Jihad</span> wa <span class="nb">al-Siyar</span>, no. 1795</div>
+ </div></li>
+
+ <li class="st"><span class="n">8</span><div class="card">
+  <div class="when"><span class="ms">Di Nakhlah, beberapa hari</span><span class="en">At Nakhlah, several days</span></div>
+  <h3><span class="ms">Jin mendengar <span class="nb">al-Quran</span>; "Allah akan jadikan jalan keluar"</span><span class="en">The jinn listen to the Qur'an; "Allah will make a way out"</span></h3>
+  <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span> <span class="tag t-k"><span class="ms">Perbezaan riwayat</span><span class="en">Differing reports</span></span>
+  <p class="ms">Di Nakhlah, baginda bangun solat di tengah malam. Menurut Ibn Ishaq dan Ibn Sa'd, sekumpulan jin (tujuh, dari Nasibin) mendengar bacaannya, lalu beriman dan kembali memberi peringatan kepada kaum mereka. Allah merakamkannya:</p>
+  <p class="en">At Nakhlah he rose to pray in the depth of night. According to Ibn Ishaq and Ibn Sa'd, a group of jinn (seven, from Nasibin) listened to his recitation, believed, and returned to warn their people. Allah recorded it:</p>
+  <div class="quote"><p class="ar">وَإِذۡ صَرَفۡنَاۤ إِلَیۡكَ نَفَرࣰا مِّنَ ٱلۡجِنِّ یَسۡتَمِعُونَ ٱلۡقُرۡءَانَ فَلَمَّا حَضَرُوهُ قَالُوۤا۟ أَنصِتُوا۟ۖ فَلَمَّا قُضِیَ وَلَّوۡا۟ إِلَىٰ قَوۡمِهِم مُّنذِرِینَ</p><p class="tr"><span class="ms">Surah <span class="nb">al-Ahqaf</span> 46:29</span><span class="en">Surah <span class="nb">al-Ahqaf</span> 46:29</span></p></div>
+  <p class="ms">Ibn Sa'd: Zaid bertanya, bagaimana baginda akan masuk semula ke Makkah sedangkan mereka telah mengusirnya? Baginda menjawab: <i>"Wahai Zaid, sesungguhnya Allah akan menjadikan bagi apa yang engkau lihat ini kelapangan dan jalan keluar, dan Allah akan menolong agama-Nya serta memenangkan Nabi-Nya."</i></p>
+  <p class="en">Ibn Sa'd: Zayd asked how he would re-enter Makkah when they had driven him out. He replied: <i>"O Zayd, Allah will make for what you see a relief and a way out; Allah will support His religion and make His Prophet prevail."</i></p>
+  <div class="quote"><p class="ar">يَا زَيْدُ إِنَّ اللَّهَ جَاعِلٌ لِمَا تَرَى فَرَجًا وَمَخْرَجًا</p></div>
+  <div class="note"><span class="ms"><b>Perbezaan riwayat:</b> Dalam Sahih <span class="nb">al-Bukhari</span> (Ibn 'Abbas), peristiwa jin mendengar bacaan di Nakhlah disebut ketika baginda bersama sekumpulan sahabat menuju Pasar 'Ukaz, semasa solat Subuh — konteks yang berbeza. Kaitannya dengan perjalanan pulang dari Taif adalah riwayat Ibn Ishaq dan Ibn Sa'd.</span><span class="en"><b>Differing reports:</b> In Sahih <span class="nb">al-Bukhari</span> (Ibn 'Abbas), the jinn hearing the recitation at Nakhlah is set when he was heading to the 'Ukaz market with a group of companions, at the dawn prayer — a different setting. Linking it to the return from Taif is the report of Ibn Ishaq and Ibn Sa'd.</span></div>
+  <div class="src">Ibn Hisyam 1/422 · Ibn Sa'd 1/212 · <span class="nb">al-Bukhari</span>, Kitab <span class="nb">al-Adhan</span>, no. 773 (ed. <span class="nb">al-Sultaniyyah</span> 1/154; no. 739 ed. <span class="nb">al-Bugha</span>)</div>
+ </div></li>
+
+ <li class="st"><span class="n">9</span><div class="card">
+  <div class="when"><span class="ms">Di Hira', di pinggir Makkah</span><span class="en">At Hira', on the edge of Makkah</span></div>
+  <h3><span class="ms">Meminta jaminan perlindungan: <span class="nb">al-Mut'im</span> bin 'Adi</span><span class="en">Seeking protection: <span class="nb">al-Mut'im</span> ibn 'Adi</span></h3>
+  <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span> <span class="tag t-k"><span class="ms">Perbezaan riwayat</span><span class="en">Differing reports</span></span>
+  <p class="ms">Baginda tidak terus masuk ke Makkah tanpa perlindungan. Menurut Ibn Hisyam, baginda menghantar utusan kepada <span class="nb">al-Akhnas</span> bin Syariq (yang menolak: "aku hanya sekutu"), kemudian Suhail bin 'Amr (menolak), lalu <b><span class="nb">al-Mut'im</span> bin 'Adi</b> yang menerima. Ibn Sa'd menyebut baginda terus mengutus seorang lelaki Khuza'ah kepada <span class="nb">al-Mut'im</span>.</p>
+  <p class="en">He did not enter Makkah without protection. According to Ibn Hisham, he sent word to <span class="nb">al-Akhnas</span> ibn Shariq (who declined: "I am only an ally"), then to Suhayl ibn 'Amr (declined), then to <b><span class="nb">al-Mut'im</span> ibn 'Adi</b>, who accepted. Ibn Sa'd says he sent a man of Khuza'ah directly to <span class="nb">al-Mut'im</span>.</p>
+  <div class="src">Ibn Hisyam 1/381 · Ibn Sa'd 1/212</div>
+ </div></li>
+
+ <li class="st"><span class="n">10</span><div class="card">
+  <div class="when"><span class="ms">Selasa, 23 Zulkaedah (menurut <span class="nb">al-Baladhuri</span>)</span><span class="en">Tuesday, 23 Dhu <span class="nb">al-Qa'dah</span> (according to <span class="nb">al-Baladhuri</span>)</span></div>
+  <h3><span class="ms">Kembali ke Masjidil Haram: tawaf dan dua rakaat</span><span class="en">Back at the Sacred Mosque: tawaf and two rak'ahs</span></h3>
+  <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span> <span class="tag t-i"><span class="ms">Kesimpulan (bukan nas)</span><span class="en">Inference</span></span>
+  <p class="ms">Al-Mut'im dan anak-anaknya memakai senjata dan berdiri di sisi Ka'bah. Dia mengumumkan: <i>"Wahai Quraisy, aku telah memberi perlindungan kepada Muhammad."</i> Baginda masuk, menyentuh Rukun (penjuru Hajar Aswad), solat dua rakaat dan pulang ke rumah. Baginda ﷺ terus mengenang jasa <span class="nb">al-Mut'im</span> (<span class="nb">al-Baladhuri</span>: «فَكَانَ رَسُولُ اللَّهِ ﷺ يَشْكُرُهَا لِمُطْعِمِ بْنِ عَدِيٍّ»).</p>
+  <p class="en">Al-Mut'im and his sons armed themselves and stood by the Ka'bah. He announced: <i>"O Quraysh, I have given Muhammad my protection."</i> The Prophet ﷺ entered, touched the Corner (of the Black Stone), prayed two rak'ahs and went home. He ﷺ remained grateful to <span class="nb">al-Mut'im</span> (<span class="nb">al-Baladhuri</span>: «فَكَانَ رَسُولُ اللَّهِ ﷺ يَشْكُرُهَا لِمُطْعِمِ بْنِ عَدِيٍّ»).</p>
+  <div class="note"><span class="ms"><b>Inferens (bukan nas):</b> Jika keluar ketika tinggal tiga malam lagi bulan Syawal (lebih kurang 27 Syawal) dan tiba 23 Zulkaedah seperti catatan <span class="nb">al-Baladhuri</span>, keseluruhan perjalanan kira-kira <b>empat minggu</b>.</span><span class="en"><b>Inference (not a text):</b> if he left with three nights of Shawwal remaining (about 27 Shawwal) and arrived on 23 Dhu <span class="nb">al-Qa'dah</span>, as <span class="nb">al-Baladhuri</span> records, then the whole journey took roughly <b>four weeks</b>.</span></div>
+  <div class="src">Ibn Sa'd 1/212 · Ibn Hisyam 1/381 · <span class="nb">al-Baladhuri</span> 1/274</div>
+ </div></li>
+ </ol>
+ <p class="src"><span class="ms">Susunan stesen 5–8 mengikut susunan lazim kitab sirah; sumber tidak selalu menyatakan urutan secara tegas.</span><span class="en">The order of stations 5–8 follows the usual order in the sirah works; the sources do not always state the sequence explicitly.</span></p>
+</div></section>
+
+<section class="band" id="pelajaran" style="background:var(--card)"><div class="in">
+ <h2><span class="ms">Objektif & Pengajaran Utama</span><span class="en">Objectives & Key Lessons</span></h2>
+ <p><span class="tag t-t"><span class="ms">Pengajaran (tadabbur)</span><span class="en">Lessons (reflection)</span></span></p>
+ <p class="ms"><b>Objektif:</b> Selepas membaca, jemaah dapat (1) menyusun sepuluh peristiwa perjalanan Taif mengikut urutan, (2) membezakan hadith sahih, riwayat sirah dan perbezaan riwayat, dan (3) mengaitkan peristiwa ini dengan ziarah kita ke Taif dan miqat Qarn <span class="nb">al-Manazil</span>.</p>
+ <p class="en"><b>Objectives:</b> After reading, participants can (1) order the ten events of the Taif journey, (2) distinguish sahih hadith, sirah reports and differing reports, and (3) connect these events to our visit to Taif and the miqat of Qarn <span class="nb">al-Manazil</span>.</p>
+ <div class="grid">
+  <div class="les"><b><span class="ms">1. Usaha tidak gugur kerana ditolak</span><span class="en">1. Effort does not fail because it is rejected</span></b><span class="ms">Tiada seorang pun di Taif menerima, namun Allah mengirim 'Addas, dan (menurut riwayat Ibn Ishaq dan Ibn Sa'd) jin yang beriman. Contoh: kelas tafsir yang hanya dihadiri dua orang tetap bernilai di sisi Allah. Hasil di tangan Allah; tugas kita menyampaikan.</span><span class="en">No one in Taif accepted, yet Allah sent 'Addas and, per Ibn Ishaq and Ibn Sa'd, the believing jinn. Example: a tafsir class attended by only two people still has worth before Allah. Results belong to Allah; our task is to convey.</span></div>
+  <div class="les"><b><span class="ms">2. Rahmat mengatasi dendam</span><span class="en">2. Mercy over revenge</span></b><span class="ms">Ketika ditawar pembalasan, baginda memilih harapan untuk generasi akan datang (Bukhari 3231). Thaqif sendiri kemudian memeluk Islam pada Ramadan tahun 9 H (Ibn Hisyam 2/537).</span><span class="en">Offered revenge, he chose hope for future generations (Bukhari 3231). Thaqif itself later embraced Islam in Ramadan 9 AH (Ibn Hisham 2/537).</span></div>
+  <div class="les"><b><span class="ms">3. Mengadu kepada Allah dahulu</span><span class="en">3. Complain to Allah first</span></b><span class="ms">Riwayat doa di kebun mengajar adab: mengaku lemah, mengakui Rububiyyah (Allah sebagai Tuhan Pemelihara), mendahulukan reda Allah atas keselesaan diri.</span><span class="en">The reported supplication teaches an etiquette: admit weakness, affirm Allah's lordship, put His pleasure above our comfort.</span></div>
+  <div class="les"><b><span class="ms">4. Tawakal bersama ikhtiar</span><span class="en">4. Trust in Allah with practical means</span></b><span class="ms">Baginda yakin "Allah akan jadikan jalan keluar", namun tetap meminta perlindungan <span class="nb">al-Mut'im</span> sebelum masuk Makkah. Contoh: berdoa untuk kesihatan sambil tetap berjumpa doktor.</span><span class="en">He was certain "Allah will make a way out", yet still sought <span class="nb">al-Mut'im's</span> protection before entering Makkah. Example: praying for health while still seeing the doctor.</span></div>
+  <div class="les"><b><span class="ms">5. Menghargai jasa orang</span><span class="en">5. Honouring those who help</span></b><span class="ms">Al-Mut'im bukan Muslim, namun baginda terus mengenang jasanya. Kebaikan diingati, siapa pun pelakunya. Contoh: berterima kasih kepada jiran bukan Islam yang membantu ketika kita sakit.</span><span class="en">Al-Mut'im was not a Muslim, yet the Prophet ﷺ kept remembering his favour. Kindness is remembered, whoever does it. Example: thanking a non-Muslim neighbour who helped when we were ill.</span></div>
+ </div>
+</div></section>
+
+<section class="band" id="soalan"><div class="in">
+ <h2><span class="ms">Soalan Perbincangan</span><span class="en">Discussion Questions</span></h2>
+ <ol>
+  <li><span class="ms">Mengapa Nabi ﷺ meminta pembesar Thaqif merahsiakan penolakan mereka? Apa yang diajar tentang menjaga maslahah dakwah?</span><span class="en">Why did the Prophet ﷺ ask Thaqif's leaders to keep their refusal secret? What does it teach about protecting the call?</span></li>
+  <li><span class="ms">Dalam hidup kita, siapakah "'Addas" — orang yang tidak disangka yang Allah hantar ketika kita ditolak?</span><span class="en">In our lives, who is our "'Addas" — the unexpected person Allah sends when we are rejected?</span></li>
+  <li><span class="ms">Apakah beza antara hadith sahih Qarn <span class="nb">al-Tha'alib</span> dan riwayat doa di kebun dari sudut kekuatan sanad? Mengapa beza ini penting ketika kita bercerita?</span><span class="en">How do the sahih hadith of Qarn <span class="nb">al-Tha'alib</span> and the orchard supplication differ in strength of chain? Why does this matter when we narrate?</span></li>
+  <li><span class="ms">Bagaimana kita menggabungkan tawakal dan ikhtiar dalam ujian keluarga atau kerjaya?</span><span class="en">How do we combine trust in Allah and practical effort in family or work trials?</span></li>
+ </ol>
+</div></section>
+
+<section class="band dark"><div class="in">
+ <h2>Muhasabah</h2>
+ <p class="muh"><span class="ms">"Apabila aku disakiti, adakah aku berdoa agar mereka dibalas — atau aku berharap, seperti Nabi ﷺ, agar Allah mengeluarkan kebaikan daripada keturunan mereka?"</span><span class="en">"When I am hurt, do I pray for them to be repaid — or do I hope, like the Prophet ﷺ, that Allah brings good out of their descendants?"</span></p>
+ <span class="tag" style="color:#e2bf72;border-color:#e2bf72"><span class="ms">Tadabbur peribadi, bukan tafsir atau fatwa</span><span class="en">Personal reflection, not tafsir or fatwa</span></span>
+</div></section>
+
+<section class="band" id="tindakan"><div class="in">
+ <h2><span class="ms">Tindakan Praktikal di Taif (8 Dis)</span><span class="en">Practical Actions at Taif (8 Dec)</span></h2>
+ <ol>
+  <li><span class="ms">Baca semula garis masa ini dalam bas sebelum tiba di Taif.</span><span class="en">Re-read this timeline on the bus before reaching Taif.</span></li>
+  <li><span class="ms">Sebut satu nama orang yang pernah menyakiti kita, dan doakan kebaikan untuknya serta keluarganya.</span><span class="en">Name one person who has hurt us, and pray for good for them and their family.</span></li>
+  <li><span class="ms">Di miqat Qarn <span class="nb">al-Manazil</span>, ingat sabda <bdi class="ar" style="font-size:1.15em;white-space:nowrap">بَلْ أَرْجُو</bdi> ketika berniat ihram.</span><span class="en">At the miqat of Qarn <span class="nb">al-Manazil</span>, recall <bdi class="ar" style="font-size:1.15em;white-space:nowrap">بَلْ أَرْجُو</bdi> as we make our intention for ihram.</span></li>
+  <li><span class="ms">Ucapkan terima kasih kepada seorang yang telah membantu kita dalam perjalanan ini — seperti Nabi ﷺ mengenang <span class="nb">al-Mut'im</span>.</span><span class="en">Thank one person who has helped us on this trip — as the Prophet ﷺ remembered <span class="nb">al-Mut'im</span>.</span></li>
+ </ol>
+</div></section>
+
+<section class="band" id="rujukan" style="background:var(--card)"><div class="in">
+ <h2><span class="ms">Rujukan (<span class="nb">al-Maktabah</span> <span class="nb">al-Shamela</span>)</span><span class="en">References (<span class="nb">al-Maktabah</span> <span class="nb">al-Shamela</span>)</span></h2>
+ <ul class="refs">
+  <li><span class="nb">al-Bukhari</span>, <i>Sahih <span class="nb">al-Bukhari</span></i>, Kitab Bad' <span class="nb">al-Khalq</span>, no. 3231 (ed. <span class="nb">al-Sultaniyyah</span> 4/115); no. 3059 (ed. Mustafa <span class="nb">al-Bugha</span> 3/1180).</li>
+  <li>Muslim, <i>Sahih Muslim</i>, Kitab <span class="nb">al-Jihad</span> wa <span class="nb">al-Siyar</span>, no. 1795 (<span class="ms">dirujuk menerusi nota pentahqiq <span class="nb">al-Bugha</span></span><span class="en">cited via <span class="nb">al-Bugha's</span> editorial note</span>).</li>
+  <li>Ibn Hisyam, <i><span class="nb">al-Sirah</span> <span class="nb">al-Nabawiyyah</span></i>, tahqiq Mustafa <span class="nb">al-Saqqa</span> et al., 1/381, 1/419–422, 2/537.</li>
+  <li>Ibn Sa'd, <i><span class="nb">al-Tabaqat</span> <span class="nb">al-Kubra</span></i>, Dar Sadir, 1/211–212.</li>
+  <li><span class="nb">al-Baladhuri</span>, <i>Ansab <span class="nb">al-Asyraf</span></i>, Dar <span class="nb">al-Fikr</span>, 1/273–274.</li>
+  <li><span class="nb">al-Tabarani</span>, <i><span class="nb">al-Mu'jam</span> <span class="nb">al-Kabir</span></i>, 14/139 (hadith 'Abdullah bin Ja'far).</li>
+  <li><span class="nb">al-Bukhari</span>, <i>Sahih <span class="nb">al-Bukhari</span></i>, Kitab <span class="nb">al-Adhan</span>, no. 773 (ed. <span class="nb">al-Sultaniyyah</span> 1/154; no. 739 ed. <span class="nb">al-Bugha</span>).</li>
+  <li><span class="nb">al-Kala'i</span>, <i><span class="nb">al-Iktifa'</span></i>, 1/247 (<span class="ms">nota pentahqiq tentang penilaian <span class="nb">al-Albani</span></span><span class="en">editor's note on <span class="nb">al-Albani's</span> grading</span>).</li>
+  <li>Ibn Qurqul, <i>Matali' <span class="nb">al-Anwar</span> 'ala Sihah <span class="nb">al-Athar</span></i>, 4/85 (Qarn <span class="nb">al-Manazil</span> = Qarn <span class="nb">al-Tha'alib</span>).</li>
+  <li>Ibn Sidah, <i><span class="nb">al-Muhkam</span> wa <span class="nb">al-Muhit</span> <span class="nb">al-A'zam</span></i>, 3/225 ('Am <span class="nb">al-Huzn</span>).</li>
+ </ul>
+ <p class="src"><span class="ms">Nombor jilid/halaman mengikut edisi dalam <span class="nb">al-Maktabah</span> <span class="nb">al-Shamela</span>; halaman mungkin berbeza dalam cetakan lain. Terjemahan Melayu dan Inggeris ialah terjemahan maksud oleh AtTartil, bukan terjemahan rasmi.</span><span class="en">Volume/page numbers follow the editions in <span class="nb">al-Maktabah</span> <span class="nb">al-Shamela</span>; pagination may differ in other prints. Malay and English renderings are meaning translations by AtTartil, not official translations.</span></p>
+</div></section>
+
+<footer class="band"><div class="in">
+ <p class="vis">"Where Qur'anic Knowledge Transforms Lives."</p>
+ <p>AtTartil Quranic Institute · Singapura · Learn → Ask → Verify → Reflect</p>
+</div></footer>
+
+</div>
+</body>
+</html>
