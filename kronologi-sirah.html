@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kronologi Sirah Rasulullah ﷺ Mengikut Ayat al-Quran</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+/* VOICE: tenang, hormat, jelas — untuk warga emas
+   IDEA: 23 tahun kenabian, setiap tahun satu warna, dipadankan dengan surah & ayat
+   PICTURE: jalur warna 23 tahun; kad tahun besar berwarna
+   COLOUR and TYPE: zamrud AtTartil + warna fasa peta (ungu, biru, hijau, jingga) & warna Madinah; Amiri untuk Arab
+   LAYOUT: tajuk, jalur tahun, panduan, Makkah (4 fasa), Madinah (10 tahun), pengajaran, rujukan */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbf8f1,#0d1715);--card:light-dark(#ffffff,#15221f);--ink:light-dark(#1a1f1d,#efe9da);
+ --soft:light-dark(#454e4a,#c2bcac);--em:#0f3d36;--em2:light-dark(#0f3d36,#7fc4b4);--gold:#b8892c;
+ --gold2:light-dark(#7d5812,#e2bf72);--line:light-dark(#e1d8c5,#2a3a36)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.7 "Source Sans 3",Amiri,system-ui,sans-serif;overflow-x:clip}
+.ar{font-family:Amiri,"Traditional Arabic",serif;direction:rtl;font-size:1.5em;line-height:1.95}
+h1,h2,h3,h4{font-family:"Source Serif 4",Amiri,Georgia,serif;text-wrap:balance;margin:0}
+.band{padding:clamp(26px,4vw,56px) max(5vw,14px)}
+.in{max-width:980px;margin:0 auto}
+#l-ms,#l-en{position:absolute;opacity:0;pointer-events:none}
+#l-en:checked~.wrap .ms{display:none}#l-ms:checked~.wrap .en{display:none}
+.lang{display:inline-flex;border:2px solid var(--gold);border-radius:999px;overflow:hidden;margin-top:20px}
+.lang label{padding:12px 24px;min-height:52px;cursor:pointer;color:#f3ead2;font-weight:700;font-size:19px}
+#l-ms:checked~.wrap .lang label[for=l-ms],#l-en:checked~.wrap .lang label[for=l-en]{background:var(--gold);color:#13201d}
+#l-ms:focus-visible~.wrap .lang label[for=l-ms],#l-en:focus-visible~.wrap .lang label[for=l-en]{outline:3px solid #fff;outline-offset:-3px}
+header{background:var(--em);color:#f3ead2}
+header .brand{font-size:17px;color:#e2bf72;font-weight:700}
+header h1{font-size:clamp(34px,6vw,54px);line-height:1.1;margin:10px 0 10px;color:#fff}
+header p{margin:0;max-width:60ch;color:#e3dcc6}
+.ayah14{margin-top:18px;background:#123f38;border-radius:14px;padding:12px 16px;border:1px solid #2c5a52}
+.ayah14 .ar{color:#fff;margin:0}.ayah14 .tr{margin:2px 0 0;color:#d8d0b8;font-style:italic;font-size:18px}
+h2{font-size:clamp(28px,4vw,38px);color:var(--em2);margin-bottom:14px}
+/* jalur tahun */
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:10px 0 6px}
+.strip a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;border-radius:10px;background:var(--c);color:#fff;text-decoration:none;font-weight:700;line-height:1.1;font-size:22px}
+.strip a small{font-size:15px;font-weight:600;opacity:.95}
+.striplab{font-weight:700;color:var(--gold2);margin-top:14px;font-size:18px}
+/* label */
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}
+.tag{display:inline-block;font-size:16px;font-weight:700;padding:2px 10px;border-radius:6px;border:2px solid;line-height:1.5;vertical-align:middle}
+.t-q{color:light-dark(#7a4a12,#f0c98a);border-color:light-dark(#7a4a12,#f0c98a)}
+.t-s{color:var(--em2);border-color:var(--em2)}
+.t-r{color:var(--gold2);border-color:var(--gold2)}
+.t-a{color:light-dark(#5b4a8a,#c9b8f0);border-color:light-dark(#5b4a8a,#c9b8f0)}
+.t-t{color:light-dark(#2f6fa3,#8cc0ea);border-color:light-dark(#2f6fa3,#8cc0ea)}
+/* fasa */
+.phase{border-radius:16px;padding:16px 20px;margin:34px 0 18px;background:var(--c);color:#fff}
+.phase h3{font-size:clamp(24px,3.4vw,30px);color:#fff}
+.phase p{margin:4px 0 0;color:#fff;opacity:.95}
+/* kad tahun */
+.yr{background:var(--card);border:1px solid var(--line);border-inline-start:10px solid var(--c);border-radius:16px;padding:0 0 18px;margin:0 0 26px;overflow:hidden}
+.yh{display:flex;gap:16px;align-items:center;padding:14px 18px;background:light-dark(color-mix(in srgb,var(--c) 12%,#fff),color-mix(in srgb,var(--c) 30%,#15221f))}
+.yb{flex:none;width:72px;height:72px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700;font-size:28px;font-family:"Source Serif 4",serif;text-align:center;line-height:1}
+.yb small{display:block;font-size:15px;font-family:"Source Sans 3",sans-serif}
+.yh h3{font-size:clamp(23px,3.2vw,28px);line-height:1.2}
+.meta{margin:2px 0 0;font-weight:700;color:var(--soft);font-size:18px}
+.yr>section,.yr>.ayat,.yr>.tdb,.yr>.more,.yr>.note{margin:14px 18px 0}
+.yr h4{font-size:21px;color:var(--em2);margin:0 0 4px}
+.ev ul{margin:0;padding-inline-start:24px}.ev li{margin:6px 0}
+.sr{font-size:17px;color:var(--soft)}
+.ayref{display:inline-block;font-weight:700;font-size:17px;color:#fff;background:var(--c);border-radius:6px;padding:2px 10px;margin:0 0 4px}
+.ayat{border:2px solid var(--gold);border-radius:14px;padding:12px 16px;background:light-dark(#fffaf0,#18231f)}
+.ayat .ar{margin:0;font-size:1.55em;line-height:2.05;text-align:right}
+.ayat .tr{margin:6px 0 0;font-style:italic}
+.ayat .src{font-size:17px;color:var(--soft);margin:6px 0 0}
+.chips{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{border:2px solid var(--c);border-radius:999px;padding:3px 14px 3px 4px;font-size:18px;background:var(--card)}
+.chips b{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:999px;background:var(--c);color:#fff;margin-inline-end:6px;font-size:16px}
+.small{font-size:17px;color:var(--soft);margin:6px 0 0}
+.tdb{background:light-dark(#eef5fb,#13222f);border-radius:14px;padding:12px 16px}
+.tdb p{margin:6px 0}
+.amal{font-weight:600}
+.more{display:inline-block;font-weight:700;color:var(--em2);border:2px solid var(--em2);border-radius:999px;padding:8px 18px;text-decoration:none;min-height:48px}
+.note{background:light-dark(#f4f1e8,#1b2622);border-radius:12px;padding:10px 14px;font-size:17px}
+.nb{white-space:nowrap}
+bdi.ar{font-size:1.25em;line-height:1.4}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.les{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.les>b{display:block;font-family:"Source Serif 4",serif;font-size:21px;color:var(--em2);margin-bottom:4px}
+.dark{background:var(--em);color:#f3ead2}.dark h2{color:#e2bf72}.dark li{margin:8px 0}
+.muh{font-family:"Source Serif 4",serif;font-size:23px;line-height:1.5;max-width:60ch}
+.refs li{margin:6px 0;font-size:17px}
+footer{text-align:center;font-size:17px;color:var(--soft)}
+footer .vis{font-family:"Source Serif 4",serif;font-size:22px;color:var(--em2);margin:6px 0}
+@media(max-width:700px){body{font-size:19px}.yb{width:60px;height:60px;font-size:24px}.yh{padding:12px 14px}.yr>section,.yr>.ayat,.yr>.tdb,.yr>.more,.yr>.note{margin:12px 12px 0}}
+@media print{.lang{display:none}.yr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<input type="radio" name="lang" id="l-ms" checked><input type="radio" name="lang" id="l-en">
+<div class="wrap">
+<header class="band"><div class="in">
+ <div class="brand">AtTartil Quranic Institute · Sirah &amp; Tadabbur</div>
+ <h1><span class="ms">Kronologi Sirah Rasulullah ﷺ Mengikut Ayat <span class="nb">al-Quran</span></span><span class="en">The Life of the Messenger ﷺ Year by Year, with the Qur'an</span></h1>
+ <p><span class="ms">23 tahun kenabian — 13 tahun di Makkah dan 10 tahun di Madinah hingga baginda wafat. Setiap tahun diberi satu warna, dengan peristiwa utama, surah yang dianggarkan turun, ayat pilihan dan renungan.</span><span class="en">23 years of prophethood — 13 in Makkah and 10 in Madinah until his passing. Each year has its own colour, with its main events, the surahs estimated to have been revealed, a chosen verse and a reflection.</span></p>
+ <div class="lang" role="group" aria-label="Bahasa / Language"><label for="l-ms">Bahasa Melayu</label><label for="l-en">English</label></div>
+ <div class="ayah14"><p class="ar">﴿أَصْلُهَا ثَابِتٌ وَفَرْعُهَا فِي السَّمَاءِ﴾ (14:24)</p><p class="tr"><span class="ms">"…akarnya teguh, dan cabangnya menjulang ke langit." Makkah ialah akarnya; Madinah ialah cabangnya.</span><span class="en">"…its root is firm and its branches reach the sky." Makkah is the root; Madinah is the branches.</span></p></div>
+</div></header>
+
+<section class="band" id="jalur"><div class="in">
+ <h2><span class="ms">23 Tahun dalam Warna</span><span class="en">23 Years in Colour</span></h2>
+ <p class="small" style="margin-top:0"><span class="ms">Sentuh satu tahun untuk terus ke kadnya.</span><span class="en">Tap a year to jump to its card.</span></p>
+ <div class="striplab"><span class="ms">MAKKAH — tahun kenabian</span><span class="en">MAKKAH — year of prophethood</span></div>
+ <nav class="strip" aria-label="Makkah">
+  <a href="#wahyu" style="--c:#3f2463">★<small><span class="ms">Wahyu</span><span class="en">Revelation</span></small></a>
+  <a href="#m1" style="--c:#53337d">1<small>610 M</small></a>
+  <a href="#m2" style="--c:#62409a">2<small>611 M</small></a>
+  <a href="#m3" style="--c:#714cae">3<small>612 M</small></a>
+  <a href="#m4" style="--c:#1d4a94">4<small>613 M</small></a>
+  <a href="#m5" style="--c:#275eb0">5<small>614 M</small></a>
+  <a href="#m6" style="--c:#1b5e3b">6<small>615 M</small></a>
+  <a href="#m7" style="--c:#21703f">7<small>616 M</small></a>
+  <a href="#m8" style="--c:#2c6e2c">8<small>617 M</small></a>
+  <a href="#m9" style="--c:#2f6b4f">9<small>618 M</small></a>
+  <a href="#m10" style="--c:#3c6420">10<small>619 M</small></a>
+  <a href="#m11" style="--c:#a1410a">11<small>620 M</small></a>
+  <a href="#m12" style="--c:#943a07">12<small>621 M</small></a>
+  <a href="#m13" style="--c:#86320a">13<small>622 M</small></a>
+ </nav>
+ <div class="striplab"><span class="ms">MADINAH — tahun Hijrah</span><span class="en">MADINAH — year after Hijrah</span></div>
+ <nav class="strip" aria-label="Madinah">
+  <a href="#h1" style="--c:#8a1c3b">1 H<small>623 M</small></a>
+  <a href="#h2" style="--c:#0f6b6b">2 H<small>624 M</small></a>
+  <a href="#h3" style="--c:#3b3f9c">3 H<small>625 M</small></a>
+  <a href="#h4" style="--c:#7a4a12">4 H<small>626 M</small></a>
+  <a href="#h5" style="--c:#a3262a">5 H<small>627 M</small></a>
+  <a href="#h6" style="--c:#3d5a73">6 H<small>628 M</small></a>
+  <a href="#h7" style="--c:#5a6510">7 H<small>629 M</small></a>
+  <a href="#h8" style="--c:#7b2d7b">8 H<small>630 M</small></a>
+  <a href="#h9" style="--c:#1f3f6b">9 H<small>631 M</small></a>
+  <a href="#h10" style="--c:#0f3d36">10 H<small>632 M</small></a>
+  <a href="#wafat" style="--c:#3a3a3a">11 H<small><span class="ms">Wafat</span><span class="en">Passing</span></small></a>
+ </nav>
+</div></section>
+
+<section class="band" id="panduan" style="background:var(--card)"><div class="in">
+ <h2><span class="ms">Cara Membaca</span><span class="en">How to Read</span></h2>
+ <p><span class="ms">Setiap kad tahun mengandungi: peristiwa utama, satu atau dua ayat yang dikaitkan dengan peristiwa itu, senarai surah yang dianggarkan turun pada tahun itu, dan renungan. Label kecil menunjukkan jenis bukti:</span><span class="en">Each year card contains: the main events, one or two verses linked to those events, the surahs estimated to have been revealed that year, and a reflection. Small labels show the kind of evidence:</span></p>
+ <div class="legend">
+  <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+  <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span>
+  <span class="tag t-r"><span class="ms">Riwayat sirah/tafsir</span><span class="en">Sirah/tafsir report</span></span>
+  <span class="tag t-a"><span class="ms">Anggaran surah</span><span class="en">Estimated surahs</span></span>
+  <span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+ </div>
+ <p class="note"><b><span class="ms">Nota penting:</span><span class="en">Important note:</span></b> <span class="ms">Pembahagian fasa dan tahun penurunan surah mengikut <i>Peta Sirah Surah</i> yang berdasarkan pandangan <span class="nb">al-Maududi</span> r.h. Ulama berbeza pandangan tentang tahun sebahagian peristiwa dan tahun turunnya surah, khususnya surah Makkiyyah — maka senarai surah ialah <b>anggaran</b>, bukan kepastian. Tafhim <span class="nb">al-Quran</span> tiada dalam <span class="nb">al-Maktabah</span> <span class="nb">al-Shamela</span>; teks ayat, hadith dan riwayat lain disemak dengan <span class="nb">al-Maktabah</span> <span class="nb">al-Shamela</span>. Terjemahan ayat ialah terjemahan maksud.</span><span class="en">The phases and the years of revelation follow the <i>Peta Sirah Surah</i> map, based on the view of <span class="nb">al-Mawdudi</span> (may Allah have mercy on him). Scholars differ on the year of some events and of the revelation of surahs, especially the Makkan ones — so the surah lists are <b>estimates</b>, not certainties. Tafhim <span class="nb">al-Qur'an</span> is not in <span class="nb">al-Maktabah</span> <span class="nb">al-Shamela</span>; verse text, hadith and other reports were checked against <span class="nb">al-Maktabah</span> <span class="nb">al-Shamela</span>. Verse translations give the meaning.</span></p>
+</div></section>
+<section class="band" id="makkah"><div class="in">
+ <h2><span class="ms">Makkah: 13 Tahun</span><span class="en">Makkah: 13 Years</span></h2>
+ <p><span class="ms">Makkah ialah akar pohon dakwah. Selama 13 tahun, Allah menanam iman, sabar dan tauhid di hati Nabi ﷺ dan para sahabat, sebelum cabangnya tumbuh di Madinah.</span><span class="en">Makkah is the root of the tree of the call. For 13 years, Allah planted faith, patience and pure belief in the hearts of the Prophet ﷺ and his Companions, before its branches grew in Madinah.</span></p>
+
+<article class="yr" id="wahyu" style="--c:#3f2463">
+ <div class="yh"><div class="yb">★</div><div><h3><span class="ms">Wahyu Pertama</span><span class="en">The First Revelation</span></h3><p class="meta"><span class="ms">Umur baginda 40 · sebelum dakwah</span><span class="en">His age 40 · before the call began</span></p></div></div>
+ <section class="ev"><h4><span class="ms">Peristiwa</span><span class="en">Events</span></h4><ul>
+   <li><span class="ms">Nabi ﷺ beribadah di Gua Hira'. Malaikat datang dan berkata: "Bacalah!"</span><span class="en">The Prophet ﷺ was worshipping in the Cave of Hira'. The angel came and said: "Read!"</span> <span class="sr">(<span class="nb">al-Bukhari</span> 3)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+   <li><span class="ms">Baginda pulang dalam keadaan gementar kepada Khadijah r.a. Khadijah menenangkan baginda dengan menyebut kebaikan-kebaikan baginda.</span><span class="en">He went home trembling to Khadijah (may Allah be pleased with her). She calmed him by naming his good deeds.</span> <span class="sr">(<span class="nb">al-Bukhari</span> 3)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+   <li><span class="ms">Khadijah r.a. membawa baginda kepada Waraqah bin Nawfal. Kemudian wahyu terhenti buat seketika.</span><span class="en">Khadijah took him to Waraqah ibn Nawfal. After that, revelation paused for a while.</span> <span class="sr">(<span class="nb">al-Bukhari</span> 3)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+ </ul></section>
+ <div class="ayat"><span class="ayref"><span class="nb">al-'Alaq</span> 96:1–5</span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+   <p class="ar">﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ ۝ خَلَقَ الْإِنْسَانَ مِنْ عَلَقٍ ۝ اقْرَأْ وَرَبُّكَ الْأَكْرَمُ ۝ الَّذِي عَلَّمَ بِالْقَلَمِ ۝ عَلَّمَ الْإِنْسَانَ مَا لَمْ يَعْلَمْ﴾</p>
+   <p class="tr"><span class="ms">"Bacalah dengan nama Tuhanmu yang mencipta. Dia mencipta manusia daripada segumpal darah. Bacalah, dan Tuhanmu Maha Pemurah, yang mengajar dengan pena. Dia mengajar manusia apa yang tidak diketahuinya." (terjemahan maksud)</span><span class="en">"Read in the name of your Lord who created — created man from a clinging clot. Read, and your Lord is the Most Generous, who taught by the pen, taught man what he did not know."</span></p>
+   <p class="src"><span class="ms">Hadith 'Aisyah r.a. (<span class="nb">al-Bukhari</span> 3) menyebut ayat 1–3 sebagai wahyu pertama; ayat 4–5 ialah sambungan surah.</span><span class="en">The hadith of 'A'ishah (may Allah be pleased with her) (<span class="nb">al-Bukhari</span> 3) quotes verses 1–3 as the first revelation; verses 4–5 continue the surah.</span></p></div>
+ <section class="surah"><h4><span class="ms">Surah yang dianggarkan turun</span><span class="en">Surahs estimated to be revealed</span> <span class="tag t-a"><span class="ms">Anggaran</span><span class="en">Estimate</span></span></h4><ul class="chips"><li><b>96</b><span class="nb">al-'Alaq</span></li></ul></section>
+ <div class="tdb"><span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+   <p><span class="ms">Kalimah pertama daripada langit ialah "Bacalah". Tidak ada istilah terlambat untuk belajar. Khadijah r.a. pula menenangkan suaminya dengan menyebut kebaikannya, bukan kelemahannya.</span><span class="en">The first word from heaven was "Read". It is never too late to learn. And Khadijah calmed her husband by naming his good, not his weakness.</span></p>
+   <p class="amal"><span class="ms">Amalan: Baca atau dengar walau 5 ayat sehari, dimulakan dengan nama Allah.</span><span class="en">Practice: Read or listen to at least 5 verses a day, beginning in the name of Allah.</span></p></div>
+</article>
+
+ <div class="phase" style="--c:#53337d"><h3><span class="ms">Fasa 1: Dakwah Secara Rahsia</span><span class="en">Phase 1: The Secret Call</span></h3><p><span class="ms">Tahun 1–3 · Islam disampaikan secara senyap kepada keluarga dan sahabat rapat.</span><span class="en">Years 1–3 · Islam was shared quietly with family and close friends.</span></p></div>
+
+<article class="yr" id="m1" style="--c:#53337d">
+ <div class="yh"><div class="yb">1</div><div><h3><span class="ms">Tahun 1 Kenabian</span><span class="en">Year 1 of Prophethood</span></h3><p class="meta"><span class="ms">Umur baginda 41 · 610 M</span><span class="en">His age 41 · 610 CE</span></p></div></div>
+ <section class="ev"><h4><span class="ms">Peristiwa</span><span class="en">Events</span></h4><ul>
+   <li><span class="ms">Khadijah r.a. ialah orang pertama yang beriman kepada Allah dan Rasul-Nya.</span><span class="en">Khadijah (may Allah be pleased with her) was the first to believe in Allah and His Messenger.</span> <span class="sr">(Ibn Hisham 1/240)</span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+   <li><span class="ms">Dakwah dibuat secara senyap kepada keluarga dan sahabat yang paling rapat.</span><span class="en">The call was made quietly to family and the closest friends.</span></li>
+   <li><span class="ms">Allah memerintahkan solat malam (qiyamullail) pada awal surah <span class="nb">al-Muzzammil</span>.</span><span class="en">Allah commanded the night prayer at the start of Surah <span class="nb">al-Muzzammil</span>.</span> <span class="sr">(Muslim, Kitab Salat <span class="nb">al-Musafirin</span>)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+ </ul></section>
+ <div class="ayat"><span class="ayref"><span class="nb">al-Muzzammil</span> 73:1–4</span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+   <p class="ar">﴿يَاأَيُّهَا الْمُزَّمِّلُ ۝ قُمِ اللَّيْلَ إِلَّا قَلِيلًا ۝ نِصْفَهُ أَوِ انْقُصْ مِنْهُ قَلِيلًا ۝ أَوْ زِدْ عَلَيْهِ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾</p>
+   <p class="tr"><span class="ms">"Wahai orang yang berselimut! Bangunlah (solat) pada waktu malam, kecuali sedikit — separuh malam, atau kurangkan sedikit, atau lebihkan; dan bacalah <span class="nb">al-Quran</span> dengan tartil." (terjemahan maksud)</span><span class="en">"O you wrapped in garments! Stand in prayer at night, except a little — half of it, or a little less, or a little more; and recite the Qur'an slowly and clearly."</span></p>
+   <p class="src"><span class="ms">Dikaitkan dengan perintah solat malam oleh hadith 'Aisyah r.a. dalam Sahih Muslim. Hadith tidak menyebut tahun; tahun ini mengikut peta.</span><span class="en">Linked to the command of night prayer by the hadith of 'A'ishah (may Allah be pleased with her) in Sahih Muslim. The hadith gives no year; the year follows the map.</span></p></div>
+ <section class="surah"><h4><span class="ms">Surah yang dianggarkan turun</span><span class="en">Surahs estimated to be revealed</span> <span class="tag t-a"><span class="ms">Anggaran</span><span class="en">Estimate</span></span></h4><ul class="chips"><li><b>68</b><span class="nb">al-Qalam</span></li><li><b>73</b><span class="nb">al-Muzzammil</span></li><li><b>87</b><span class="nb">al-A'la</span></li><li><b>95</b><span class="nb">al-Tin</span></li></ul></section>
+ <div class="tdb"><span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+   <p><span class="ms">Sebelum tugas besar, Allah membekalkan Nabi ﷺ dengan solat malam dan bacaan yang perlahan. Kekuatan siang datang daripada sujud malam.</span><span class="en">Before the great task, Allah prepared the Prophet ﷺ with night prayer and slow recitation. Strength for the day comes from prostrating at night.</span></p>
+   <p class="amal"><span class="ms">Amalan: Solat 2 rakaat sebelum tidur atau ketika terjaga malam, dan baca dengan perlahan.</span><span class="en">Practice: Pray 2 units before sleeping or when you wake at night, reciting slowly.</span></p></div>
+</article>
+
+<article class="yr" id="m2" style="--c:#62409a">
+ <div class="yh"><div class="yb">2</div><div><h3><span class="ms">Tahun 2 Kenabian</span><span class="en">Year 2 of Prophethood</span></h3><p class="meta"><span class="ms">Umur baginda 42 · 611 M</span><span class="en">His age 42 · 611 CE</span></p></div></div>
+ <section class="ev"><h4><span class="ms">Peristiwa</span><span class="en">Events</span></h4><ul>
+   <li><span class="ms">Selepas wahyu terhenti seketika, Nabi ﷺ melihat malaikat Hira' semula. Turun awal surah <span class="nb">al-Muddaththir</span> (ayat 1–5), lalu wahyu datang berturut-turut.</span><span class="en">After the pause, the Prophet ﷺ saw the angel of Hira' again. The opening of Surah <span class="nb">al-Muddaththir</span> (verses 1–5) came down, and then revelation came steadily.</span> <span class="sr">(<span class="nb">al-Bukhari</span> 4)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+   <li><span class="ms">Dakwah senyap berterusan. Orang ramai masuk Islam sedikit demi sedikit.</span><span class="en">The quiet call continued. People entered Islam little by little.</span> <span class="sr">(Ibn Hisham 1/262)</span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+ </ul></section>
+ <p class="note"><span class="ms">Hadith tidak menyebut berapa lama wahyu terhenti; tahun 2 mengikut peta.</span><span class="en">The hadith does not say how long the pause lasted; year 2 follows the map.</span></p>
+ <div class="ayat"><span class="ayref"><span class="nb">al-Muddaththir</span> 74:1–5</span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+   <p class="ar">﴿يَاأَيُّهَا الْمُدَّثِّرُ ۝ قُمْ فَأَنْذِرْ ۝ وَرَبَّكَ فَكَبِّرْ ۝ وَثِيَابَكَ فَطَهِّرْ ۝ وَالرُّجْزَ فَاهْجُرْ﴾</p>
+   <p class="tr"><span class="ms">"Wahai orang yang berselimut! Bangunlah, dan berilah peringatan. Tuhanmu, agungkanlah. Pakaianmu, bersihkanlah. Dan segala kekotoran (berhala), tinggalkanlah." (terjemahan maksud)</span><span class="en">"O you covered in a cloak! Arise and warn. Magnify your Lord. Purify your clothes. And shun all filth (idols)."</span></p>
+   <p class="src"><span class="ms">Dikaitkan dengan peristiwa ini oleh hadith Jabir r.a. (<span class="nb">al-Bukhari</span> 4).</span><span class="en">Linked to this event by the hadith of Jabir (may Allah be pleased with him) (<span class="nb">al-Bukhari</span> 4).</span></p></div>
+ <section class="surah"><h4><span class="ms">Surah yang dianggarkan turun</span><span class="en">Surahs estimated to be revealed</span> <span class="tag t-a"><span class="ms">Anggaran</span><span class="en">Estimate</span></span></h4><ul class="chips"><li><b>74</b><span class="nb">al-Muddaththir</span></li><li><b>97</b><span class="nb">al-Qadr</span></li><li><b>112</b><span class="nb">al-Ikhlas</span></li></ul></section>
+ <div class="tdb"><span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+   <p><span class="ms">"Bangunlah!" Selepas rasa takut, Nabi ﷺ diperintah bangkit. Usia dan rasa lemah bukan penghalang untuk satu kebaikan kecil.</span><span class="en">"Arise!" After fear, the Prophet ﷺ was told to rise. Age and weakness need not stop one small good deed.</span></p>
+   <p class="amal"><span class="ms">Amalan: Hari ini, buat satu kebaikan kecil, dan jaga kebersihan diri serta pakaian sebagai ibadah.</span><span class="en">Practice: Today, do one small good deed, and keep your body and clothes clean as worship.</span></p></div>
+</article>
+
+<article class="yr" id="m3" style="--c:#714cae">
+ <div class="yh"><div class="yb">3</div><div><h3><span class="ms">Tahun 3 Kenabian</span><span class="en">Year 3 of Prophethood</span></h3><p class="meta"><span class="ms">Umur baginda 43 · 612 M</span><span class="en">His age 43 · 612 CE</span></p></div></div>
+ <section class="ev"><h4><span class="ms">Peristiwa</span><span class="en">Events</span></h4><ul>
+   <li><span class="ms">Dakwah secara rahsia berlangsung kira-kira tiga tahun.</span><span class="en">The secret call lasted about three years.</span> <span class="sr">(Ibn Ishaq → Ibn Hisham 1/262)</span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+   <li><span class="ms">Di hujung tempoh ini, Allah memerintahkan baginda menyampaikan Islam secara terang.</span><span class="en">At the end of this period, Allah commanded him to call openly.</span> <span class="sr">(Ibn Hisham 1/262)</span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+ </ul></section>
+ <div class="ayat"><span class="ayref"><span class="nb">al-Hijr</span> 15:94</span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+   <p class="ar">﴿فَاصْدَعْ بِمَا تُؤْمَرُ وَأَعْرِضْ عَنِ الْمُشْرِكِينَ﴾</p>
+   <p class="tr"><span class="ms">"Maka sampaikanlah secara terang apa yang diperintahkan kepadamu, dan berpalinglah daripada orang musyrik." (terjemahan maksud)</span><span class="en">"So proclaim openly what you are commanded, and turn away from those who associate partners with Allah."</span></p>
+   <p class="src"><span class="ms">Dikaitkan dengan akhir dakwah rahsia oleh Ibn Ishaq (Ibn Hisham 1/262).</span><span class="en">Linked to the end of the secret call by Ibn Ishaq (Ibn Hisham 1/262).</span></p>
+   <p class="small"><span class="ms">Surah ini dianggarkan turun pada tahun 7 dalam peta; ayat ini dikaitkan dengan peristiwa tahun ini.</span><span class="en">The map places this surah in year 7; this verse is linked to this year's event.</span></p></div>
+ <section class="surah"><h4><span class="ms">Surah yang dianggarkan turun</span><span class="en">Surahs estimated to be revealed</span> <span class="tag t-a"><span class="ms">Anggaran</span><span class="en">Estimate</span></span></h4><ul class="chips"><li><b>1</b><span class="nb">al-Fatihah</span></li><li><b>69</b><span class="nb">al-Haqqah</span></li><li><b>75</b><span class="nb">al-Qiyamah</span></li><li><b>78</b><span class="nb">al-Naba'</span></li><li><b>79</b><span class="nb">al-Nazi'at</span></li><li><b>80</b>'Abasa</li><li><b>81</b><span class="nb">al-Takwir</span></li><li><b>82</b><span class="nb">al-Infitar</span></li><li><b>108</b><span class="nb">al-Kawthar</span></li><li><b>111</b><span class="nb">al-Masad</span></li></ul>
+   <p class="small"><span class="ms">Surah 69 terletak di sempadan tahun 3 dan 4 dalam peta. Surah 111 dikaitkan dengan peristiwa Bukit Safa — lihat tahun 4.</span><span class="en">Surah 69 sits on the line between years 3 and 4 on the map. Surah 111 is linked to the event at Mount Safa — see year 4.</span></p></section>
+ <div class="tdb"><span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+   <p><span class="ms">Dakwah bermula dengan sabar dan bijak, dalam lingkungan yang rapat. Nasihat yang lembut lebih mudah diterima.</span><span class="en">The call began with patience and wisdom, among those closest. Gentle advice is easier to accept.</span></p>
+   <p class="amal"><span class="ms">Amalan: Hayati satu ayat <span class="nb">al-Fatihah</span> dalam setiap solat hari ini.</span><span class="en">Practice: Reflect on one verse of <span class="nb">al-Fatihah</span> in every prayer today.</span></p></div>
+</article>
+
+ <div class="phase" style="--c:#1d4a94"><h3><span class="ms">Fasa 2: Dakwah Secara Terang-terangan</span><span class="en">Phase 2: The Open Call</span></h3><p><span class="ms">Tahun 4–5 · Islam diseru secara terbuka; penindasan mula dan memuncak.</span><span class="en">Years 4–5 · Islam was called to openly; persecution began and intensified.</span></p></div>
+
+<article class="yr" id="m4" style="--c:#1d4a94">
+ <div class="yh"><div class="yb">4</div><div><h3><span class="ms">Tahun 4 Kenabian</span><span class="en">Year 4 of Prophethood</span></h3><p class="meta"><span class="ms">Umur baginda 44 · 613 M</span><span class="en">His age 44 · 613 CE</span></p></div></div>
+ <section class="ev"><h4><span class="ms">Peristiwa</span><span class="en">Events</span></h4><ul>
+   <li><span class="ms">Nabi ﷺ naik ke Bukit Safa dan menyeru kabilah Quraisy secara terbuka. Mereka berkata: "Kami tidak pernah mendapati engkau berdusta."</span><span class="en">The Prophet ﷺ climbed Mount Safa and called the clans of Quraysh openly. They said: "We have never known you to lie."</span> <span class="sr">(<span class="nb">al-Bukhari</span> 4770)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+   <li><span class="ms">Abu Lahab membantah dengan kasar. Lalu turun surah <span class="nb">al-Masad</span>.</span><span class="en">Abu Lahab objected harshly. Then Surah <span class="nb">al-Masad</span> was revealed.</span> <span class="sr">(<span class="nb">al-Bukhari</span> 4770)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+   <li><span class="ms">Penindasan terhadap orang Islam bermula pada pertengahan atau akhir tahun ini.</span><span class="en">Persecution of the Muslims began in the middle or end of this year.</span> <span class="sr">(<span class="nb">al-Rahiq</span> <span class="nb">al-Makhtum</span>, 81)</span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+ </ul></section>
+ <p class="note"><span class="ms">Hadith tidak menyebut tahun. Tahun 4 diambil daripada riwayat "tiga tahun dakwah rahsia" (Ibn Hisham).</span><span class="en">The hadith gives no year. Year 4 comes from the report of "three years of secret call" (Ibn Hisham).</span></p>
+ <div class="ayat"><span class="ayref"><span class="nb">al-Masad</span> 111:1–2</span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+   <p class="ar">﴿تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ ۝ مَا أَغْنَى عَنْهُ مَالُهُ وَمَا كَسَبَ﴾</p>
+   <p class="tr"><span class="ms">"Binasalah kedua tangan Abu Lahab, dan binasalah dia. Tidak berguna kepadanya hartanya dan apa yang diusahakannya." (terjemahan maksud)</span><span class="en">"Ruined are the hands of Abu Lahab, and ruined is he. His wealth and what he earned will not help him."</span></p>
+   <p class="src"><span class="ms">Dikaitkan dengan peristiwa ini oleh hadith Ibn 'Abbas r.a. (<span class="nb">al-Bukhari</span> 4770).</span><span class="en">Linked to this event by the hadith of Ibn 'Abbas (may Allah be pleased with him) (<span class="nb">al-Bukhari</span> 4770).</span></p>
+   <p class="small"><span class="ms">Surah ini dianggarkan turun pada tahun 3 dalam peta; ayat ini dikaitkan dengan peristiwa tahun ini.</span><span class="en">The map places this surah in year 3; this verse is linked to this year's event.</span></p></div>
+ <section class="surah"><h4><span class="ms">Surah yang dianggarkan turun</span><span class="en">Surahs estimated to be revealed</span> <span class="tag t-a"><span class="ms">Anggaran</span><span class="en">Estimate</span></span></h4><ul class="chips"><li><b>23</b><span class="nb">al-Mu'minun</span></li><li><b>30</b><span class="nb">al-Rum</span></li><li><b>31</b>Luqman</li><li><b>32</b><span class="nb">al-Sajdah</span></li><li><b>34</b>Saba'</li><li><b>38</b>Sad</li><li><b>53</b><span class="nb">al-Najm</span></li><li><b>70</b><span class="nb">al-Ma'arij</span></li><li><b>72</b><span class="nb">al-Jinn</span></li><li><b>83</b><span class="nb">al-Mutaffifin</span></li><li><b>88</b><span class="nb">al-Ghashiyah</span></li><li><b>93</b><span class="nb">al-Duha</span></li><li><b>94</b><span class="nb">al-Sharh</span></li><li><b>98</b><span class="nb">al-Bayyinah</span></li><li><b>99</b><span class="nb">al-Zalzalah</span></li><li><b>100</b><span class="nb">al-'Adiyat</span></li><li><b>101</b><span class="nb">al-Qari'ah</span></li><li><b>102</b><span class="nb">al-Takathur</span></li><li><b>103</b><span class="nb">al-'Asr</span></li><li><b>104</b><span class="nb">al-Humazah</span></li><li><b>113</b><span class="nb">al-Falaq</span></li><li><b>114</b><span class="nb">al-Nas</span></li></ul>
+   <p class="small"><span class="ms">Surah 70 dan 32 terletak di sempadan tahun 4 dan 5 dalam peta.</span><span class="en">Surahs 70 and 32 sit on the line between years 4 and 5 on the map.</span></p></section>
+ <div class="tdb"><span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+   <p><span class="ms">Kejujuran sepanjang hidup menjadi bukti dakwah baginda. Harta dan pangkat pula tidak menolong Abu Lahab.</span><span class="en">A lifetime of honesty was the proof of his call. Wealth and rank did not help Abu Lahab.</span></p>
+   <p class="amal"><span class="ms">Amalan: Jaga amanah dan kata-kata — itulah "bukti" kita kepada anak cucu.</span><span class="en">Practice: Keep your trusts and your word — that is our "proof" to our children and grandchildren.</span></p></div>
+</article>
+
+<article class="yr" id="m5" style="--c:#275eb0">
+ <div class="yh"><div class="yb">5</div><div><h3><span class="ms">Tahun 5 Kenabian</span><span class="en">Year 5 of Prophethood</span></h3><p class="meta"><span class="ms">Umur baginda 45 · 614 M</span><span class="en">His age 45 · 614 CE</span></p></div></div>
+ <section class="ev"><h4><span class="ms">Peristiwa</span><span class="en">Events</span></h4><ul>
+   <li><span class="ms">Golongan lemah diseksa. Bilal r.a. diseksa tetapi terus menyebut: «<bdi class="ar">أَحَدٌ أَحَدٌ</bdi>» (Allah Yang Esa).</span><span class="en">The weak were tortured. Bilal (may Allah be pleased with him) was tortured but kept saying: «<bdi class="ar">أَحَدٌ أَحَدٌ</bdi>» (Allah is One).</span> <span class="sr">(Ibn Hisham 1/318)</span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+   <li><span class="ms">Keluarga Yasir r.a. diseksa. Menurut riwayat sirah, Nabi ﷺ berkata: "Sabarlah, wahai keluarga Yasir, janji kamu ialah syurga." Ibu 'Ammar r.a. dibunuh kerana enggan meninggalkan Islam.</span><span class="en">The family of Yasir (may Allah be pleased with them) were tortured. According to the sirah report, the Prophet ﷺ said: "Be patient, family of Yasir, your promised place is Paradise." 'Ammar's mother (may Allah be pleased with her) was killed for refusing to leave Islam.</span> <span class="sr">(Ibn Ishaq → Ibn Hisham 1/320)</span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+ </ul></section>
+ <p class="note"><span class="ms">Peta juga mencatat "Kemarau panjang Makkah" pada tahun ini; sumber yang kami semak tidak memperincikannya.</span><span class="en">The map also notes "a long drought in Makkah" this year; the sources we checked do not give details.</span></p>
+ <div class="ayat"><span class="ayref"><span class="nb">al-Zumar</span> 39:10</span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+   <p class="ar">﴿قُلْ يَاعِبَادِ الَّذِينَ آمَنُوا اتَّقُوا رَبَّكُمْ لِلَّذِينَ أَحْسَنُوا فِي هَذِهِ الدُّنْيَا حَسَنَةٌ وَأَرْضُ اللَّهِ وَاسِعَةٌ إِنَّمَا يُوَفَّى الصَّابِرُونَ أَجْرَهُمْ بِغَيْرِ حِسَابٍ﴾</p>
+   <p class="tr"><span class="ms">"Katakanlah: Wahai hamba-hamba-Ku yang beriman, bertakwalah kepada Tuhan kamu. Orang yang berbuat baik di dunia ini akan mendapat kebaikan. Bumi Allah itu luas. Hanya orang yang sabar diberi pahala mereka tanpa hitungan." (terjemahan maksud)</span><span class="en">"Say: O My servants who believe, be mindful of your Lord. Those who do good in this world will have good. Allah's earth is wide. Only the patient will be given their reward without measure."</span></p>
+   <p class="src"><span class="ms"><span class="nb">al-Mubarakfuri</span> menyebut surah <span class="nb">al-Zumar</span> turun memberi isyarat hijrah, sebelum hijrah ke Habsyah (<span class="nb">al-Rahiq</span> <span class="nb">al-Makhtum</span>, 81).</span><span class="en"><span class="nb">al-Mubarakfuri</span> says Surah <span class="nb">al-Zumar</span> came down hinting at migration, before the migration to Abyssinia (<span class="nb">al-Rahiq</span> <span class="nb">al-Makhtum</span>, 81).</span></p></div>
+ <section class="surah"><h4><span class="ms">Surah yang dianggarkan turun</span><span class="en">Surahs estimated to be revealed</span> <span class="tag t-a"><span class="ms">Anggaran</span><span class="en">Estimate</span></span></h4><ul class="chips"><li><b>16</b><span class="nb">al-Nahl</span></li><li><b>19</b>Maryam</li><li><b>29</b><span class="nb">al-'Ankabut</span></li><li><b>39</b><span class="nb">al-Zumar</span></li><li><b>50</b>Qaf</li><li><b>51</b><span class="nb">al-Dhariyat</span></li><li><b>71</b>Nuh</li><li><b>84</b><span class="nb">al-Inshiqaq</span></li><li><b>86</b><span class="nb">al-Tariq</span></li><li><b>90</b><span class="nb">al-Balad</span></li><li><b>91</b><span class="nb">al-Shams</span></li><li><b>105</b><span class="nb">al-Fil</span></li></ul></section>
+ <div class="tdb"><span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+   <p><span class="ms">Bilal r.a. berpegang pada tauhid walau diseksa. "Bumi Allah itu luas" — bila satu pintu tertutup, Allah membuka pintu lain.</span><span class="en">Bilal held on to the Oneness of Allah even under torture. "Allah's earth is wide" — when one door closes, Allah opens another.</span></p>
+   <p class="amal"><span class="ms">Amalan: Ketika sakit atau susah, ingati keteguhan Bilal r.a. dan ucapkan «<bdi class="ar">لَا إِلَهَ إِلَّا اللهُ</bdi>» sebagai penguat hati.</span><span class="en">Practice: When ill or troubled, remember Bilal's firmness and say «<bdi class="ar">لَا إِلَهَ إِلَّا اللهُ</bdi>» to strengthen your heart.</span></p></div>
+</article>
+
+ <div class="phase" style="--c:#1b5e3b"><h3><span class="ms">Fasa 3: Penindasan Fizikal &amp; Pemulauan (Boikot)</span><span class="en">Phase 3: Physical Persecution &amp; the Boycott</span></h3><p><span class="ms">Tahun 6–10 · Orang Islam diseksa, berhijrah ke Habsyah; Bani Hasyim dan Bani <span class="nb">al-Muttalib</span> dipulau di lembah.</span><span class="en">Years 6–10 · Muslims were tortured and migrated to Abyssinia; Banu Hashim and Banu <span class="nb">al-Muttalib</span> were boycotted in a valley.</span></p></div>
+
+<article class="yr" id="m6" style="--c:#1b5e3b">
+ <div class="yh"><div class="yb">6</div><div><h3><span class="ms">Tahun 6 Kenabian</span><span class="en">Year 6 of Prophethood</span></h3><p class="meta"><span class="ms">Umur baginda 46 · 615 M</span><span class="en">His age 46 · 615 CE</span></p></div></div>
+ <section class="ev"><h4><span class="ms">Peristiwa</span><span class="en">Events</span></h4><ul>
+   <li><span class="ms">Sebahagian sahabat berhijrah ke Habsyah untuk menyelamatkan agama mereka.</span><span class="en">Some Companions migrated to Abyssinia to protect their faith.</span> <span class="sr"><span class="ms">(peta: tahun 6; lihat nota)</span><span class="en">(map: year 6; see note)</span></span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+   <li><span class="ms">Hamzah r.a. masuk Islam selepas Abu Jahal menyakiti Nabi ﷺ — pada akhir tahun 6.</span><span class="en">Hamzah (may Allah be pleased with him) embraced Islam after Abu Jahl hurt the Prophet ﷺ — at the end of year 6.</span> <span class="sr">(<span class="nb">al-Rahiq</span> <span class="nb">al-Makhtum</span>, 89)</span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+   <li><span class="ms">'Umar r.a. masuk Islam selepas membaca lembaran surah Taha di rumah saudara perempuannya.</span><span class="en">'Umar (may Allah be pleased with him) embraced Islam after reading a page of Surah Taha at his sister's house.</span> <span class="sr">(Ibn Ishaq → Ibn Hisham 1/344)</span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+   <li><span class="ms">Ibn Mas'ud r.a. berkata: "Kami sentiasa mulia (dan kuat) sejak 'Umar memeluk Islam."</span><span class="en">Ibn Mas'ud (may Allah be pleased with him) said: "We have remained honoured (and strong) ever since 'Umar embraced Islam."</span> <span class="sr">(<span class="nb">al-Bukhari</span> 3863)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+ </ul></section>
+ <p class="note"><span class="ms">Sebahagian ahli sirah meletakkan hijrah pertama ke Habsyah pada bulan Rejab tahun 5 (<span class="nb">al-Rahiq</span> <span class="nb">al-Makhtum</span>).</span><span class="en">Some sirah scholars place the first migration to Abyssinia in Rajab of year 5 (<span class="nb">al-Rahiq</span> <span class="nb">al-Makhtum</span>).</span></p>
+ <div class="ayat"><span class="ayref">Taha 20:1–3</span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+   <p class="ar">﴿طه ۝ مَا أَنْزَلْنَا عَلَيْكَ الْقُرْآنَ لِتَشْقَى ۝ إِلَّا تَذْكِرَةً لِمَنْ يَخْشَى﴾</p>
+   <p class="tr"><span class="ms">"Taha. Kami tidak menurunkan <span class="nb">al-Quran</span> kepadamu supaya engkau susah, tetapi sebagai peringatan bagi orang yang takut (kepada Allah)." (terjemahan maksud)</span><span class="en">"Ta Ha. We did not send down the Qur'an to you to make you suffer, but as a reminder for those who fear (Allah)."</span></p>
+   <p class="src"><span class="ms">Ibn Ishaq menyebut lembaran yang dibaca 'Umar berisi surah Taha (Ibn Hisham 1/344). Ada riwayat lain tentang Islamnya 'Umar. Pilihan ayat 1–3 ialah pilihan kami.</span><span class="en">Ibn Ishaq says the page 'Umar read contained Surah Taha (Ibn Hisham 1/344). There are other reports of how 'Umar embraced Islam. Choosing verses 1–3 is our own selection.</span></p></div>
+ <section class="surah"><h4><span class="ms">Surah yang dianggarkan turun</span><span class="en">Surahs estimated to be revealed</span> <span class="tag t-a"><span class="ms">Anggaran</span><span class="en">Estimate</span></span></h4><ul class="chips"><li><b>18</b><span class="nb">al-Kahf</span></li><li><b>20</b>Taha</li><li><b>28</b><span class="nb">al-Qasas</span></li><li><b>52</b><span class="nb">al-Tur</span></li><li><b>85</b><span class="nb">al-Buruj</span></li><li><b>89</b><span class="nb">al-Fajr</span></li><li><b>92</b><span class="nb">al-Layl</span></li><li><b>109</b><span class="nb">al-Kafirun</span></li></ul></section>
+ <div class="tdb"><span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+   <p><span class="ms">Hati 'Umar r.a. yang dahulunya keras menjadi lembut kerana <span class="nb">al-Quran</span>. Hamzah pula bangkit membela anak saudaranya yang dizalimi.</span><span class="en">'Umar's once-hard heart softened because of the Qur'an. And Hamzah rose to defend his wronged nephew.</span></p>
+   <p class="amal"><span class="ms">Amalan: Pasang bacaan <span class="nb">al-Quran</span> di rumah, dan doakan ahli keluarga yang jauh daripada agama.</span><span class="en">Practice: Play Qur'an recitation at home, and pray for family members who are far from the faith.</span></p></div>
+</article>
+
+<article class="yr" id="m7" style="--c:#21703f">
+ <div class="yh"><div class="yb">7</div><div><h3><span class="ms">Tahun 7 Kenabian</span><span class="en">Year 7 of Prophethood</span></h3><p class="meta"><span class="ms">Umur baginda 47 · 616 M</span><span class="en">His age 47 · 616 CE</span></p></div></div>
+ <section class="ev"><h4><span class="ms">Peristiwa</span><span class="en">Events</span></h4><ul>
+   <li><span class="ms">Quraisy dan Kinanah berjanji untuk tidak berkahwin dan tidak berjual beli dengan Bani Hasyim dan Bani <span class="nb">al-Muttalib</span>, sehingga Nabi ﷺ diserahkan kepada mereka.</span><span class="en">Quraysh and Kinanah pledged not to marry or trade with Banu Hashim and Banu <span class="nb">al-Muttalib</span> until the Prophet ﷺ was handed over to them.</span> <span class="sr">(<span class="nb">al-Bukhari</span> 1590)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+   <li><span class="ms">Mereka dikurung di lembah Syi'b Abi Talib bermula Muharram tahun 7. Ada yang terpaksa makan daun dan kulit.</span><span class="en">They were confined in the valley of Shi'b Abi Talib from Muharram of year 7. Some had to eat leaves and skins.</span> <span class="sr">(<span class="nb">al-Rahiq</span> <span class="nb">al-Makhtum</span>, 97)</span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+   <li><span class="ms">Bani Hasyim, yang Islam dan yang belum Islam, bersama melindungi Nabi ﷺ — kecuali Abu Lahab.</span><span class="en">Banu Hashim, Muslim and not yet Muslim, stood together to protect the Prophet ﷺ — except Abu Lahab.</span> <span class="sr">(<span class="nb">al-Rahiq</span> <span class="nb">al-Makhtum</span>, 97)</span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+ </ul></section>
+ <div class="ayat"><span class="ayref">Quraysh 106:3–4</span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+   <p class="ar">﴿فَلْيَعْبُدُوا رَبَّ هَذَا الْبَيْتِ ۝ الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ﴾</p>
+   <p class="tr"><span class="ms">"Maka hendaklah mereka menyembah Tuhan Rumah ini (Kaabah), yang memberi mereka makan ketika lapar dan mengamankan mereka daripada ketakutan." (terjemahan maksud)</span><span class="en">"So let them worship the Lord of this House (the Ka'bah), who fed them against hunger and made them safe from fear."</span></p>
+   <p class="src"><span class="ms">Daripada surah yang dianggarkan turun tahun ini — bukan sebab turun ayat.</span><span class="en">From a surah estimated for this year — not its occasion of revelation.</span></p></div>
+ <section class="surah"><h4><span class="ms">Surah yang dianggarkan turun</span><span class="en">Surahs estimated to be revealed</span> <span class="tag t-a"><span class="ms">Anggaran</span><span class="en">Estimate</span></span></h4><ul class="chips"><li><b>15</b><span class="nb">al-Hijr</span></li><li><b>25</b><span class="nb">al-Furqan</span></li><li><b>35</b>Fatir</li><li><b>56</b><span class="nb">al-Waqi'ah</span></li><li><b>106</b>Quraysh</li><li><b>107</b><span class="nb">al-Ma'un</span></li></ul></section>
+ <div class="tdb"><span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+   <p><span class="ms">Tiga tahun lapar di lembah, namun mereka tidak menyerah. Makanan dan rasa aman ialah nikmat Allah yang sering kita lupa.</span><span class="en">Three years of hunger in the valley, yet they did not give up. Food and safety are gifts of Allah we often forget.</span></p>
+   <p class="amal"><span class="ms">Amalan: Bersyukur sebelum makan, kurangkan membazir, dan hantar sedikit makanan kepada jiran.</span><span class="en">Practice: Give thanks before eating, waste less, and send a little food to a neighbour.</span></p></div>
+</article>
+
+<article class="yr" id="m8" style="--c:#2c6e2c">
+ <div class="yh"><div class="yb">8</div><div><h3><span class="ms">Tahun 8 Kenabian</span><span class="en">Year 8 of Prophethood</span></h3><p class="meta"><span class="ms">Umur baginda 48 · 617 M</span><span class="en">His age 48 · 617 CE</span></p></div></div>
+ <section class="ev"><h4><span class="ms">Peristiwa</span><span class="en">Events</span></h4><ul>
+   <li><span class="ms">Bulan terbelah dua pada zaman Nabi ﷺ. Baginda bersabda: "Saksikanlah!"</span><span class="en">The moon split in two in the time of the Prophet ﷺ. He said: "Bear witness!"</span> <span class="sr">(<span class="nb">al-Bukhari</span> 4864)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+   <li><span class="ms">Pemulauan di lembah masih berterusan.</span><span class="en">The boycott in the valley was still going on.</span> <span class="sr">(<span class="nb">al-Rahiq</span> <span class="nb">al-Makhtum</span>, 97)</span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+ </ul></section>
+ <p class="note"><span class="ms">Hadith tidak menyebut tahun; tahun 8 mengikut peta.</span><span class="en">The hadith gives no year; year 8 follows the map.</span></p>
+ <div class="ayat"><span class="ayref"><span class="nb">al-Qamar</span> 54:1</span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+   <p class="ar">﴿اقْتَرَبَتِ السَّاعَةُ وَانْشَقَّ الْقَمَرُ﴾</p>
+   <p class="tr"><span class="ms">"Telah dekat hari kiamat, dan bulan telah terbelah." (terjemahan maksud)</span><span class="en">"The Hour has drawn near, and the moon has split."</span></p>
+   <p class="src"><span class="ms">Dikaitkan dengan peristiwa ini oleh hadith Ibn Mas'ud r.a. (<span class="nb">al-Bukhari</span> 4864).</span><span class="en">Linked to this event by the hadith of Ibn Mas'ud (may Allah be pleased with him) (<span class="nb">al-Bukhari</span> 4864).</span></p></div>
+ <section class="surah"><h4><span class="ms">Surah yang dianggarkan turun</span><span class="en">Surahs estimated to be revealed</span> <span class="tag t-a"><span class="ms">Anggaran</span><span class="en">Estimate</span></span></h4><ul class="chips"><li><b>14</b>Ibrahim</li><li><b>26</b><span class="nb">al-Shu'ara'</span></li><li><b>27</b><span class="nb">al-Naml</span></li><li><b>54</b><span class="nb">al-Qamar</span></li></ul></section>
+ <div class="tdb"><span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+   <p><span class="ms">Mukjizat sebesar itu pun ditolak oleh hati yang degil. "Telah dekat hari kiamat" — dan ajal kita juga dekat.</span><span class="en">Even so great a miracle was rejected by stubborn hearts. "The Hour has drawn near" — and so has our own end.</span></p>
+   <p class="amal"><span class="ms">Amalan: Setiap hari, siapkan satu bekalan akhirat — sedekah, istighfar atau memaafkan.</span><span class="en">Practice: Each day, prepare one provision for the hereafter — charity, seeking forgiveness, or forgiving someone.</span></p></div>
+</article>
+
+<article class="yr" id="m9" style="--c:#2f6b4f">
+ <div class="yh"><div class="yb">9</div><div><h3><span class="ms">Tahun 9 Kenabian</span><span class="en">Year 9 of Prophethood</span></h3><p class="meta"><span class="ms">Umur baginda 49 · 618 M</span><span class="en">His age 49 · 618 CE</span></p></div></div>
+ <section class="ev"><h4><span class="ms">Peristiwa</span><span class="en">Events</span></h4><ul>
+   <li><span class="ms">Pemulauan di lembah masih berterusan.</span><span class="en">The boycott in the valley was still going on.</span> <span class="sr">(<span class="nb">al-Rahiq</span> <span class="nb">al-Makhtum</span>, 97)</span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+   <li><span class="ms">Ketika Nabi ﷺ solat di Hijr Kaabah, 'Uqbah bin Abi Mu'ait menjerut leher baginda dengan kain. Abu Bakar r.a. datang menolaknya sambil membaca ayat 40:28.</span><span class="en">While the Prophet ﷺ prayed in the Hijr of the Ka'bah, 'Uqbah ibn Abi Mu'ayt choked him with a cloth. Abu Bakr (may Allah be pleased with him) pushed him away, reciting verse 40:28.</span> <span class="sr">(<span class="nb">al-Bukhari</span> 3856)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+ </ul></section>
+ <p class="note"><span class="ms">Hadith ini tidak menyebut tahun. Ia diletakkan di sini kerana surah Ghafir dianggarkan turun pada tahun ini dalam peta.</span><span class="en">This hadith gives no year. It is placed here because the map places Surah Ghafir in this year.</span></p>
+ <div class="ayat"><span class="ayref">Ghafir 40:28 <span class="ms">(sebahagian)</span><span class="en">(part)</span></span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+   <p class="ar">﴿وَقَالَ رَجُلٌ مُؤْمِنٌ مِنْ آلِ فِرْعَوْنَ يَكْتُمُ إِيمَانَهُ أَتَقْتُلُونَ رَجُلًا أَنْ يَقُولَ رَبِّيَ اللَّهُ …﴾</p>
+   <p class="tr"><span class="ms">"Berkatalah seorang lelaki beriman daripada keluarga Firaun yang menyembunyikan imannya: Patutkah kamu membunuh seorang lelaki kerana dia berkata, Tuhanku ialah Allah? …" (terjemahan maksud)</span><span class="en">"A believing man from Pharaoh's family, who hid his faith, said: Would you kill a man because he says, My Lord is Allah? …"</span></p>
+   <p class="src"><span class="ms">Dibaca oleh Abu Bakar r.a. ketika membela Nabi ﷺ (<span class="nb">al-Bukhari</span> 3856). Hadith tidak menyebut ayat ini turun ketika itu.</span><span class="en">Recited by Abu Bakr while defending the Prophet ﷺ (<span class="nb">al-Bukhari</span> 3856). The hadith does not say the verse was revealed then.</span></p></div>
+ <section class="surah"><h4><span class="ms">Surah yang dianggarkan turun</span><span class="en">Surahs estimated to be revealed</span> <span class="tag t-a"><span class="ms">Anggaran</span><span class="en">Estimate</span></span></h4><ul class="chips"><li><b>21</b><span class="nb">al-Anbiya'</span></li><li><b>37</b><span class="nb">al-Saffat</span></li><li><b>40</b>Ghafir</li></ul></section>
+ <div class="tdb"><span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+   <p><span class="ms">Abu Bakar r.a. membela Nabi ﷺ dengan tubuh dan dengan ayat Allah. Lelaki beriman itu menyembunyikan iman, tetapi bersuara pada saat yang perlu.</span><span class="en">Abu Bakr defended the Prophet ﷺ with his body and with Allah's words. The believing man hid his faith, but spoke up when it mattered.</span></p>
+   <p class="amal"><span class="ms">Amalan: Beranilah bercakap benar dalam keluarga bila perlu — dengan kata-kata yang lembut dan berhikmah.</span><span class="en">Practice: Have the courage to speak the truth in your family when needed — with gentle and wise words.</span></p></div>
+</article>
+
+<article class="yr" id="m10" style="--c:#3c6420">
+ <div class="yh"><div class="yb">10</div><div><h3><span class="ms">Tahun 10 Kenabian</span><span class="en">Year 10 of Prophethood</span></h3><p class="meta"><span class="ms">Umur baginda 50 · 619 M</span><span class="en">His age 50 · 619 CE</span></p></div></div>
+ <section class="ev"><h4><span class="ms">Peristiwa</span><span class="en">Events</span></h4><ul>
+   <li><span class="ms">Pemulauan berakhir selepas kira-kira tiga tahun.</span><span class="en">The boycott ended after about three years.</span> <span class="sr">(<span class="nb">al-Rahiq</span> <span class="nb">al-Makhtum</span>, 97)</span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+   <li><span class="ms">Abu Talib, bapa saudara dan pelindung Nabi ﷺ, meninggal dunia. Nabi ﷺ mengajaknya mengucap «<bdi class="ar">لَا إِلَهَ إِلَّا اللهُ</bdi>» hingga saat akhir.</span><span class="en">Abu Talib, the Prophet's ﷺ uncle and protector, passed away. The Prophet ﷺ urged him to say «<bdi class="ar">لَا إِلَهَ إِلَّا اللهُ</bdi>» until the very end.</span> <span class="sr">(<span class="nb">al-Bukhari</span> 4772)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+   <li><span class="ms">Khadijah r.a. wafat pada bulan Ramadan, ketika berumur 65 tahun.</span><span class="en">Khadijah (may Allah be pleased with her) passed away in Ramadan, aged 65.</span> <span class="sr">(<span class="nb">al-Rahiq</span> <span class="nb">al-Makhtum</span>, 104)</span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+   <li><span class="ms">Tahun ini dikenali sebagai 'Am <span class="nb">al-Huzn</span> (Tahun Dukacita).</span><span class="en">This year is known as 'Am <span class="nb">al-Huzn</span> (the Year of Sorrow).</span></li>
+ </ul></section>
+ <p class="note"><span class="ms">Sumber berbeza tentang bulan wafat Abu Talib (Rejab atau Ramadan).</span><span class="en">Sources differ on the month of Abu Talib's death (Rajab or Ramadan).</span></p>
+ <div class="ayat"><span class="ayref"><span class="nb">al-Qasas</span> 28:56</span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+   <p class="ar">﴿إِنَّكَ لَا تَهْدِي مَنْ أَحْبَبْتَ وَلَكِنَّ اللَّهَ يَهْدِي مَنْ يَشَاءُ وَهُوَ أَعْلَمُ بِالْمُهْتَدِينَ﴾</p>
+   <p class="tr"><span class="ms">"Sesungguhnya engkau tidak dapat memberi hidayah kepada orang yang engkau kasihi, tetapi Allah memberi hidayah kepada sesiapa yang Dia kehendaki, dan Dia lebih mengetahui orang yang mendapat hidayah." (terjemahan maksud)</span><span class="en">"You cannot guide those you love, but Allah guides whom He wills, and He knows best those who are guided."</span></p>
+   <p class="src"><span class="ms">Dikaitkan dengan wafat Abu Talib oleh hadith Sa'id bin <span class="nb">al-Musayyab</span> daripada bapanya (<span class="nb">al-Bukhari</span> 4772).</span><span class="en">Linked to Abu Talib's death by the hadith of Sa'id ibn <span class="nb">al-Musayyab</span> from his father (<span class="nb">al-Bukhari</span> 4772).</span></p>
+   <p class="small"><span class="ms">Surah ini dianggarkan turun pada tahun 6 dalam peta; ayat ini dikaitkan dengan peristiwa tahun ini.</span><span class="en">The map places this surah in year 6; this verse is linked to this year's event.</span></p></div>
+ <section class="surah"><h4><span class="ms">Surah yang dianggarkan turun</span><span class="en">Surahs estimated to be revealed</span> <span class="tag t-a"><span class="ms">Anggaran</span><span class="en">Estimate</span></span></h4><ul class="chips"><li><b>36</b>Yasin</li><li><b>41</b>Fussilat</li><li><b>42</b><span class="nb">al-Shura</span></li><li><b>44</b><span class="nb">al-Dukhan</span></li></ul></section>
+ <div class="tdb"><span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+   <p><span class="ms">Hidayah milik Allah. Tugas kita mengajak dengan kasih sayang hingga akhir. Kehilangan isteri dan pelindung dalam satu tahun — namun Nabi ﷺ tetap teguh.</span><span class="en">Guidance belongs to Allah. Our task is to invite with love until the end. He lost his wife and his protector in one year — yet the Prophet ﷺ stayed firm.</span></p>
+   <p class="amal"><span class="ms">Amalan: Jika kehilangan orang tersayang, sedekah dan doakan untuknya, dan teruskan kebaikan yang dia suka.</span><span class="en">Practice: If you have lost a loved one, give charity and pray for them, and continue the good they loved.</span></p></div>
+</article>
+
+ <div class="phase" style="--c:#943a07"><h3><span class="ms">Fasa 4: Konspirasi Membunuh, Taif &amp; Dakwah Musim Haji</span><span class="en">Phase 4: Plots to Kill, Ta'if &amp; the Call at Hajj</span></h3><p><span class="ms">Tahun 11–13 · Ditolak di Taif, diterima oleh penduduk Yathrib, lalu berhijrah.</span><span class="en">Years 11–13 · Rejected at Ta'if, welcomed by the people of Yathrib, then the Hijrah.</span></p></div>
+
+<article class="yr" id="m11" style="--c:#a1410a">
+ <div class="yh"><div class="yb">11</div><div><h3><span class="ms">Tahun 11 Kenabian</span><span class="en">Year 11 of Prophethood</span></h3><p class="meta"><span class="ms">Umur baginda 51 · 620 M</span><span class="en">His age 51 · 620 CE</span></p></div></div>
+ <section class="ev"><h4><span class="ms">Peristiwa</span><span class="en">Events</span></h4><ul>
+   <li><span class="ms">Hadith 'Aisyah r.a. tentang hari paling berat bagi Nabi ﷺ: baginda ditolak oleh Ibn 'Abd Yalil. Malaikat gunung menawarkan untuk menghempap mereka, tetapi baginda berharap zuriat mereka akan menyembah Allah. Ahli sirah mengaitkannya dengan Taif (<span class="nb">al-Rahiq</span> <span class="nb">al-Makhtum</span>, 114–115).</span><span class="en">The hadith of 'A'ishah (may Allah be pleased with her) about the Prophet's ﷺ hardest day: he was rejected by Ibn 'Abd Yalil. The angel of the mountains offered to crush them, but he hoped their descendants would worship Allah. Sirah scholars link this to Ta'if (<span class="nb">al-Rahiq</span> <span class="nb">al-Makhtum</span>, 114–115).</span> <span class="sr">(<span class="nb">al-Bukhari</span> 3231)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+   <li><span class="ms">Dalam perjalanan pulang, di Nakhlah, sekumpulan jin mendengar baginda membaca <span class="nb">al-Quran</span> ketika solat malam.</span><span class="en">On the way back, at Nakhlah, a group of jinn listened to him reciting the Qur'an in night prayer.</span> <span class="sr">(Ibn Ishaq → Ibn Hisham 1/422)</span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+   <li><span class="ms">Enam orang dari Yathrib masuk Islam pada musim haji.</span><span class="en">Six people from Yathrib embraced Islam during the Hajj season.</span> <span class="sr">(<span class="nb">al-Rahiq</span> <span class="nb">al-Makhtum</span>, 129)</span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+ </ul></section>
+ <p class="note"><span class="ms">Sebahagian ahli sirah meletakkan perjalanan ke Taif pada bulan Syawal tahun 10 (<span class="nb">al-Rahiq</span> <span class="nb">al-Makhtum</span>).</span><span class="en">Some sirah scholars place the journey to Ta'if in Shawwal of year 10 (<span class="nb">al-Rahiq</span> <span class="nb">al-Makhtum</span>).</span></p>
+ <div class="ayat"><span class="ayref"><span class="nb">al-Ahqaf</span> 46:29</span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+   <p class="ar">﴿وَإِذْ صَرَفْنَا إِلَيْكَ نَفَرًا مِنَ الْجِنِّ يَسْتَمِعُونَ الْقُرْآنَ فَلَمَّا حَضَرُوهُ قَالُوا أَنْصِتُوا فَلَمَّا قُضِيَ وَلَّوْا إِلَى قَوْمِهِمْ مُنْذِرِينَ﴾</p>
+   <p class="tr"><span class="ms">"Dan (ingatlah) ketika Kami hadapkan kepadamu sekumpulan jin yang mendengar <span class="nb">al-Quran</span>. Apabila hadir, mereka berkata: Diamlah, dengar baik-baik. Apabila selesai, mereka kembali kepada kaum mereka untuk memberi peringatan." (terjemahan maksud)</span><span class="en">"And (remember) when We sent a group of jinn to you to listen to the Qur'an. When they were present, they said: Listen quietly. When it ended, they went back to their people to warn them."</span></p>
+   <p class="src"><span class="ms">Dikaitkan dengan peristiwa di Nakhlah oleh Ibn Ishaq (Ibn Hisham 1/422). Ada riwayat lain tentang kisah jin ini.</span><span class="en">Linked to the event at Nakhlah by Ibn Ishaq (Ibn Hisham 1/422). There are other reports about this story of the jinn.</span></p></div>
+ <section class="surah"><h4><span class="ms">Surah yang dianggarkan turun</span><span class="en">Surahs estimated to be revealed</span> <span class="tag t-a"><span class="ms">Anggaran</span><span class="en">Estimate</span></span></h4><ul class="chips"><li><b>7</b><span class="nb">al-A'raf</span></li><li><b>10</b>Yunus</li><li><b>11</b>Hud</li><li><b>43</b><span class="nb">al-Zukhruf</span></li><li><b>45</b><span class="nb">al-Jathiyah</span></li><li><b>46</b><span class="nb">al-Ahqaf</span></li><li><b>67</b><span class="nb">al-Mulk</span></li></ul></section>
+ <div class="tdb"><span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+   <p><span class="ms">Dilukai dan ditolak, namun baginda mendoakan zuriat mereka. Manusia menolak, tetapi jin pula mendengar — Allah yang menilai usaha kita.</span><span class="en">Hurt and rejected, yet he prayed for their descendants. People refused, but the jinn listened — Allah is the One who values our effort.</span></p>
+   <p class="amal"><span class="ms">Amalan: Bila disakiti, doakan hidayah untuk orang yang menyakiti kita — bukan laknat.</span><span class="en">Practice: When someone hurts you, pray for their guidance — not for their harm.</span></p></div>
+ <a class="more" href="kronologi-taif.html"><span class="ms">Baca kronologi penuh perjalanan ke Taif →</span><span class="en">Read the full chronology of the journey to Ta'if →</span></a>
+</article>
+
+<article class="yr" id="m12" style="--c:#943a07">
+ <div class="yh"><div class="yb">12</div><div><h3><span class="ms">Tahun 12 Kenabian</span><span class="en">Year 12 of Prophethood</span></h3><p class="meta"><span class="ms">Umur baginda 52 · 621 M</span><span class="en">His age 52 · 621 CE</span></p></div></div>
+ <section class="ev"><h4><span class="ms">Peristiwa</span><span class="en">Events</span></h4><ul>
+   <li><span class="ms">Israk dan Mikraj. Solat lima waktu difardukan.</span><span class="en">The Night Journey and Ascension. The five daily prayers were made obligatory.</span> <span class="sr">(<span class="nb">al-Rahiq</span> <span class="nb">al-Makhtum</span>, 124)</span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+   <li><span class="ms">Quraisy mendustakan baginda. Allah menzahirkan Baitul Maqdis di hadapan baginda, lalu baginda menerangkan tanda-tandanya.</span><span class="en">Quraysh called him a liar. Allah showed him Jerusalem, and he described its features to them.</span> <span class="sr">(<span class="nb">al-Bukhari</span> 4710)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+   <li><span class="ms">Bai'ah 'Aqabah Pertama: 12 orang dari Yathrib berbai'ah.</span><span class="en">First Pledge of 'Aqabah: 12 men from Yathrib pledged allegiance.</span> <span class="sr">(<span class="nb">al-Rahiq</span> <span class="nb">al-Makhtum</span>, 129)</span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+   <li><span class="ms">Isi janji: tidak syirik, tidak mencuri, tidak berzina, tidak membunuh anak.</span><span class="en">The pledge: no shirk, no stealing, no adultery, no killing of children.</span> <span class="sr">(<span class="nb">al-Bukhari</span> 18)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+ </ul></section>
+ <p class="note"><span class="ms">Ulama berbeza pandangan tentang tahun Israk Mikraj. <span class="nb">al-Mubarakfuri</span> menyenaraikan enam pandangan, dan cenderung kepada sebelum atau antara dua Bai'ah 'Aqabah (<span class="nb">al-Rahiq</span> <span class="nb">al-Makhtum</span>, 124, 128).</span><span class="en">Scholars differ on the year of the Night Journey. <span class="nb">al-Mubarakfuri</span> lists six views, and leans to just before or between the two Pledges of 'Aqabah (<span class="nb">al-Rahiq</span> <span class="nb">al-Makhtum</span>, 124, 128).</span></p>
+ <div class="ayat"><span class="ayref"><span class="nb">al-Isra'</span> 17:1</span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+   <p class="ar">﴿سُبْحَانَ الَّذِي أَسْرَى بِعَبْدِهِ لَيْلًا مِنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ الْأَقْصَى الَّذِي بَارَكْنَا حَوْلَهُ لِنُرِيَهُ مِنْ آيَاتِنَا إِنَّهُ هُوَ السَّمِيعُ الْبَصِيرُ﴾</p>
+   <p class="tr"><span class="ms">"Maha Suci Allah yang memperjalankan hamba-Nya pada suatu malam dari Masjidil Haram ke Masjidil Aqsa yang Kami berkati sekelilingnya, untuk Kami perlihatkan kepadanya sebahagian tanda kebesaran Kami. Sesungguhnya Dia Maha Mendengar, Maha Melihat." (terjemahan maksud)</span><span class="en">"Glory be to the One who took His servant by night from the Sacred Mosque to the Farthest Mosque, whose surroundings We have blessed, to show him some of Our signs. He is the All-Hearing, the All-Seeing."</span></p>
+   <p class="src"><span class="ms">Dikaitkan dengan peristiwa ini oleh hadith Jabir r.a. dalam Kitab Tafsir (<span class="nb">al-Bukhari</span> 4710).</span><span class="en">Linked to this event by the hadith of Jabir (may Allah be pleased with him) in the Book of Tafsir (<span class="nb">al-Bukhari</span> 4710).</span></p></div>
+ <section class="surah"><h4><span class="ms">Surah yang dianggarkan turun</span><span class="en">Surahs estimated to be revealed</span> <span class="tag t-a"><span class="ms">Anggaran</span><span class="en">Estimate</span></span></h4><ul class="chips"><li><b>6</b><span class="nb">al-An'am</span></li><li><b>12</b>Yusuf</li><li><b>13</b><span class="nb">al-Ra'd</span></li><li><b>17</b><span class="nb">al-Isra'</span></li><li><b>55</b><span class="nb">al-Rahman</span></li><li><b>76</b><span class="nb">al-Insan</span></li></ul></section>
+ <div class="tdb"><span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+   <p><span class="ms">Dalam susunan peta ini, selepas tahun dukacita, Allah memuliakan Nabi-Nya dengan Israk Mikraj. Selepas kesusahan, ada hadiah — dan hadiah itu ialah solat.</span><span class="en">In this map's order, after the year of sorrow, Allah honoured His Prophet with the Night Journey. After hardship comes a gift — and that gift is prayer.</span></p>
+   <p class="amal"><span class="ms">Amalan: Solat lima waktu di awal waktu, sebagai tanda menghargai hadiah Mikraj.</span><span class="en">Practice: Pray the five prayers early in their time, to honour the gift of the Ascension.</span></p></div>
+</article>
+
+<article class="yr" id="m13" style="--c:#86320a">
+ <div class="yh"><div class="yb">13</div><div><h3><span class="ms">Tahun 13 Kenabian</span><span class="en">Year 13 of Prophethood</span></h3><p class="meta"><span class="ms">Umur baginda 53 · 622 M</span><span class="en">His age 53 · 622 CE</span></p></div></div>
+ <section class="ev"><h4><span class="ms">Peristiwa</span><span class="en">Events</span></h4><ul>
+   <li><span class="ms">Bai'ah 'Aqabah Kedua: lebih 70 orang Islam dari Yathrib datang pada musim haji.</span><span class="en">The Second Pledge of 'Aqabah: more than 70 Muslims from Yathrib came during the Hajj season.</span> <span class="sr">(<span class="nb">al-Rahiq</span> <span class="nb">al-Makhtum</span>, 133)</span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+   <li><span class="ms">Quraisy berpakat di Dar <span class="nb">al-Nadwah</span> untuk mengurung, membunuh atau mengusir Nabi ﷺ.</span><span class="en">Quraysh plotted at Dar <span class="nb">al-Nadwah</span> to imprison, kill or expel the Prophet ﷺ.</span> <span class="sr">(Ibn Hisham 1/480–482)</span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+   <li><span class="ms">Nabi ﷺ berhijrah bersama Abu Bakar r.a. dan bersembunyi di gua. Baginda berkata: "Apa sangkaanmu terhadap dua orang, Allah yang ketiganya?"</span><span class="en">The Prophet ﷺ migrated with Abu Bakr (may Allah be pleased with him) and hid in the cave. He said: "What do you think of two, when Allah is their third?"</span> <span class="sr">(<span class="nb">al-Bukhari</span> 4663)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+ </ul></section>
+ <div class="ayat"><span class="ayref"><span class="nb">al-Tawbah</span> 9:40 <span class="ms">(sebahagian)</span><span class="en">(part)</span></span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+   <p class="ar">﴿إِلَّا تَنْصُرُوهُ فَقَدْ نَصَرَهُ اللَّهُ إِذْ أَخْرَجَهُ الَّذِينَ كَفَرُوا ثَانِيَ اثْنَيْنِ إِذْ هُمَا فِي الْغَارِ إِذْ يَقُولُ لِصَاحِبِهِ لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا …﴾</p>
+   <p class="tr"><span class="ms">"Jika kamu tidak menolongnya, Allah telah pun menolongnya ketika orang kafir mengusirnya, sedang dia salah seorang daripada dua orang ketika keduanya berada dalam gua, ketika dia berkata kepada sahabatnya: Jangan bersedih, sesungguhnya Allah bersama kita …" (terjemahan maksud)</span><span class="en">"If you do not help him, Allah already helped him when the disbelievers drove him out, the second of two, when they were in the cave and he said to his companion: Do not grieve, Allah is with us …"</span></p>
+   <p class="src"><span class="ms">Dikaitkan dengan peristiwa di gua oleh hadith Abu Bakar r.a. (<span class="nb">al-Bukhari</span> 4663). Ayat ini turun di Madinah, mengingatkan peristiwa Hijrah.</span><span class="en">Linked to the event in the cave by the hadith of Abu Bakr (<span class="nb">al-Bukhari</span> 4663). This verse came down in Madinah, recalling the Hijrah.</span></p></div>
+ <section class="surah"><h4><span class="ms">Surah yang dianggarkan turun</span><span class="en">Surahs estimated to be revealed</span> <span class="tag t-a"><span class="ms">Anggaran</span><span class="en">Estimate</span></span></h4><ul class="chips"><li><b>22</b><span class="nb">al-Hajj</span></li><li><b>77</b><span class="nb">al-Mursalat</span></li></ul>
+   <p class="small"><span class="ms">Surah <span class="nb">al-Hajj</span> juga tercatat pada tahun 1 Hijrah dalam peta.</span><span class="en">Surah <span class="nb">al-Hajj</span> also appears in year 1 AH on the map.</span></p></section>
+ <div class="tdb"><span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+   <p><span class="ms">Mereka merancang, dan Allah juga merancang. Nabi ﷺ berikhtiar dengan teliti, kemudian bertawakal sepenuhnya: "Jangan bersedih, Allah bersama kita."</span><span class="en">They planned, and Allah also planned. The Prophet ﷺ planned carefully, then trusted Allah fully: "Do not grieve, Allah is with us."</span></p>
+   <p class="amal"><span class="ms">Amalan: Bila cemas — sakit, di hospital, atau malam yang sunyi — ulang kalimah «<bdi class="ar">لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا</bdi>» dengan yakin.</span><span class="en">Practice: When anxious — ill, in hospital, or on a lonely night — repeat «<bdi class="ar">لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا</bdi>» with certainty.</span></p></div>
+</article>
+
+</div></section>
+<section class="band" id="madinah" style="background:var(--card)"><div class="in">
+ <h2><span class="ms">Madinah: 10 Tahun hingga Wafat</span><span class="en">Madinah: 10 Years to His Passing</span></h2>
+ <p><span class="ms">Jika Makkah ialah akar pohon, Madinah ialah cabangnya yang menjulang ke langit (14:24). Di sini Islam tumbuh menjadi masyarakat, tahun demi tahun, hingga baginda ﷺ kembali kepada Allah.</span><span class="en">If Makkah is the root of the tree, Madinah is its branches reaching up to the sky (14:24). Here Islam grew into a community, year by year, until he ﷺ returned to Allah.</span></p>
+
+<!-- 1 H -->
+<article class="yr" id="h1" style="--c:#8a1c3b">
+ <div class="yh"><div class="yb">1<small>H</small></div><div><h3><span class="ms">Tahun 1 Hijrah</span><span class="en">Year 1 AH</span></h3><p class="meta"><span class="ms">Tahun ke-14 kenabian · umur baginda 54 · 623 M</span><span class="en">Year 14 of prophethood · his age 54 · 623 CE</span></p></div></div>
+ <section class="ev"><h4><span class="ms">Peristiwa</span><span class="en">Events</span></h4><ul>
+  <li><span class="ms">Baginda ﷺ tiba di Quba' dan membina masjid di sana. Kemudian baginda membina Masjid Nabawi di Madinah.</span><span class="en">He ﷺ arrived at Quba' and built a masjid there. Then he built his own masjid (Masjid Nabawi) in Madinah.</span> <span class="sr"><span class="ms">(riwayat sirah yang masyhur)</span><span class="en">(well-known sirah reports)</span></span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+  <li><span class="ms">Persaudaraan (mu'akhah): kaum Muhajirin dipersaudarakan dengan kaum Ansar. Contohnya 'Abd <span class="nb">al-Rahman</span> bin 'Auf r.a. dengan Sa'd bin <span class="nb">al-Rabi'</span> r.a. Sa'd menawarkan separuh hartanya. 'Abd <span class="nb">al-Rahman</span> mendoakannya, lalu bertanya: "Di mana pasar kamu?"</span><span class="en">Brotherhood (mu'akhah): the Muhajirun were paired as brothers with the Ansar. For example, 'Abd <span class="nb">al-Rahman</span> ibn 'Awf and Sa'd ibn <span class="nb">al-Rabi'</span> (may Allah be pleased with them). Sa'd offered half of his wealth. 'Abd <span class="nb">al-Rahman</span> prayed for him and asked, "Where is your market?"</span> <span class="sr">(<span class="nb">al-Bukhari</span> 3780)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+  <li><span class="ms">Piagam Madinah (Sahifah): baginda ﷺ menulis perjanjian antara Muhajirin dan Ansar, dan berdamai dengan kaum Yahudi. Mereka dibiarkan bebas dengan agama dan harta mereka.</span><span class="en">The Charter of Madinah (Sahifah): he ﷺ wrote an agreement between the Muhajirun and the Ansar, and made peace with the Jews. They kept their religion and their property.</span> <span class="sr">(Ibn Hisham 1/501)</span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+ </ul></section>
+ <div class="ayat"><span class="ayref"><span class="nb">al-Tawbah</span> 9:108</span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+  <p class="ar">﴿...لَمَسْجِدٌ أُسِّسَ عَلَى التَّقْوَى مِنْ أَوَّلِ يَوْمٍ أَحَقُّ أَنْ تَقُومَ فِيهِ فِيهِ رِجَالٌ يُحِبُّونَ أَنْ يَتَطَهَّرُوا وَاللَّهُ يُحِبُّ الْمُطَّهِّرِينَ﴾</p>
+  <p class="tr"><span class="ms">"...Sesungguhnya masjid yang dibina atas dasar takwa sejak hari pertama lebih patut engkau solat di dalamnya. Di dalamnya ada orang yang suka membersihkan diri. Dan Allah mengasihi orang yang membersihkan diri." (terjemahan maksud)</span><span class="en">"...A masjid founded on taqwa from the first day is more worthy for you to pray in. In it are men who love to purify themselves, and Allah loves those who purify themselves."</span></p>
+  <p class="src"><span class="ms">Dikaitkan dengan Masjid Nabawi oleh hadith Muslim (no. 1398): Abu Sa'id r.a. bertanya masjid mana yang dibina atas takwa. Baginda ﷺ menjawab: "Masjid kamu ini" (masjid Madinah).</span><span class="en">Linked to Masjid Nabawi by a hadith in Muslim (no. 1398): Abu Sa'id (may Allah be pleased with him) asked which masjid was founded on taqwa. He ﷺ answered: "This masjid of yours" (the masjid of Madinah).</span></p></div>
+ <section class="surah"><h4><span class="ms">Surah yang dianggarkan turun</span><span class="en">Surahs estimated to be revealed</span> <span class="tag t-a"><span class="ms">Anggaran</span><span class="en">Estimate</span></span></h4>
+  <ul class="chips"><li><b>2</b><span class="nb">al-Baqarah</span></li><li><b>22</b><span class="nb">al-Hajj</span></li><li><b>62</b><span class="nb">al-Jumu'ah</span></li><li><b>64</b><span class="nb">al-Taghabun</span></li><li><b>65</b><span class="nb">al-Talaq</span></li></ul>
+  <p class="small"><span class="ms">Surah 22 juga tertera pada tahun 13 kenabian di Makkah. Bagi <span class="nb">al-Baqarah</span>, peta merujuk kepada bahagian awalnya; ayat kiblat dan puasa turun pada 2 H.</span><span class="en">Surah 22 also appears in year 13 in Makkah. For <span class="nb">al-Baqarah</span>, the map means its first part; the verses on the qiblah and fasting came in 2 AH.</span></p></section>
+ <div class="tdb"><span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+  <p><span class="ms">Perkara pertama yang baginda ﷺ bina ialah masjid. Hati kita juga perlu "berumah" di masjid, walaupun kita duduk di kerusi di saf belakang.</span><span class="en">The first thing he ﷺ built was a masjid. Our hearts also need a "home" in the masjid, even if we sit on a chair at the back.</span></p>
+  <p class="amal"><span class="ms">Amalan: Pilih satu waktu, misalnya Subuh atau Maghrib, dan jadikan kebiasaan solat berjemaah di masjid.</span><span class="en">Practice: Choose one prayer, such as Fajr or Maghrib, and make it a habit to pray it in congregation at the masjid.</span></p></div>
+</article>
+
+<!-- 2 H -->
+<article class="yr" id="h2" style="--c:#0f6b6b">
+ <div class="yh"><div class="yb">2<small>H</small></div><div><h3><span class="ms">Tahun 2 Hijrah</span><span class="en">Year 2 AH</span></h3><p class="meta"><span class="ms">Tahun ke-15 kenabian · umur baginda 55 · 624 M</span><span class="en">Year 15 of prophethood · his age 55 · 624 CE</span></p></div></div>
+ <section class="ev"><h4><span class="ms">Peristiwa</span><span class="en">Events</span></h4><ul>
+  <li><span class="ms">Kiblat bertukar dari Baitul Maqdis ke Kaabah, selepas 16 atau 17 bulan. Sekumpulan Ansar berpusing ke arah Kaabah di tengah-tengah solat Asar.</span><span class="en">The qiblah changed from Bayt <span class="nb">al-Maqdis</span> to the Ka'bah, after 16 or 17 months. A group of the Ansar turned towards the Ka'bah in the middle of the 'Asr prayer.</span> <span class="sr">(<span class="nb">al-Bukhari</span> 399)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+  <li><span class="ms">Puasa Ramadan diwajibkan pada tahun ini, sebelum Perang Badar.</span><span class="en">Fasting in Ramadan was made compulsory this year, before the Battle of Badr.</span> <span class="sr">(Ibn Kathir, <span class="nb">al-Bidayah</span> 5/52)</span> <span class="tag t-r"><span class="ms">Riwayat sirah/tafsir</span><span class="en">Sirah/tafsir report</span></span></li>
+  <li><span class="ms">Perang Badar. Baginda ﷺ mengangkat tangan berdoa: "Ya Allah, tunaikanlah janji-Mu kepadaku." Allah membantu dengan malaikat (<span class="nb">al-Anfal</span> 8:9).</span><span class="en">The Battle of Badr. He ﷺ raised his hands and prayed: "O Allah, fulfil what You promised me." Allah helped with angels (<span class="nb">al-Anfal</span> 8:9).</span> <span class="sr">(Muslim 1763)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+ </ul></section>
+ <div class="ayat"><span class="ayref"><span class="nb">al-Baqarah</span> 2:144</span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+  <p class="ar">﴿قَدْ نَرَى تَقَلُّبَ وَجْهِكَ فِي السَّمَاءِ فَلَنُوَلِّيَنَّكَ قِبْلَةً تَرْضَاهَا فَوَلِّ وَجْهَكَ شَطْرَ الْمَسْجِدِ الْحَرَامِ وَحَيْثُ مَا كُنْتُمْ فَوَلُّوا وُجُوهَكُمْ شَطْرَهُ وَإِنَّ الَّذِينَ أُوتُوا الْكِتَابَ لَيَعْلَمُونَ أَنَّهُ الْحَقُّ مِنْ رَبِّهِمْ وَمَا اللَّهُ بِغَافِلٍ عَمَّا يَعْمَلُونَ﴾</p>
+  <p class="tr"><span class="ms">"Kami melihat wajahmu berulang kali menengadah ke langit. Maka Kami akan palingkan engkau ke kiblat yang engkau sukai. Hadapkanlah wajahmu ke arah Masjidil Haram. Di mana sahaja kamu berada, hadapkanlah wajah kamu ke arahnya. Ahli Kitab tahu bahawa itu benar daripada Tuhan mereka. Dan Allah tidak lalai daripada apa yang mereka lakukan." (terjemahan maksud)</span><span class="en">"We have seen you turning your face towards the sky. So We will turn you to a qiblah that pleases you. Turn your face towards the Sacred Mosque. Wherever you are, turn your faces towards it. Those given the Book know it is the truth from their Lord. And Allah is not unaware of what they do."</span></p>
+  <p class="src"><span class="ms">Dikaitkan dengan peralihan kiblat oleh hadith <span class="nb">al-Bara'</span> bin 'Azib r.a. dalam <span class="nb">al-Bukhari</span> (no. 399).</span><span class="en">Linked to the change of qiblah by the hadith of <span class="nb">al-Bara'</span> ibn 'Azib (may Allah be pleased with him) in <span class="nb">al-Bukhari</span> (no. 399).</span></p></div>
+ <section class="surah"><h4><span class="ms">Surah yang dianggarkan turun</span><span class="en">Surahs estimated to be revealed</span> <span class="tag t-a"><span class="ms">Anggaran</span><span class="en">Estimate</span></span></h4>
+  <ul class="chips"><li><b>3</b><span class="ms">Ali 'Imran</span><span class="en">Al 'Imran</span></li><li><b>8</b><span class="nb">al-Anfal</span></li><li><b>47</b>Muhammad</li></ul></section>
+ <div class="tdb"><span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+  <p><span class="ms">Para sahabat Ansar terus berpusing ke kiblat baharu sebaik mendengar berita, walaupun sedang solat. Apabila kita tahu sesuatu yang benar daripada <span class="nb">al-Quran</span>, amalkan segera.</span><span class="en">The Ansar turned to the new qiblah as soon as they heard the news, even in the middle of prayer. When we learn something true from the Qur'an, let us act on it at once.</span></p>
+  <p class="amal"><span class="ms">Amalan: Semak arah kiblat di rumah, dan solat di awal waktu.</span><span class="en">Practice: Check the qiblah direction at home, and pray early in its time.</span></p></div>
+ <a class="more" href="kronologi-perang.html#badr"><span class="ms">Baca kronologi penuh Perang Badar →</span><span class="en">Read the full Badr chronology →</span></a>
+</article>
+
+<!-- 3 H -->
+<article class="yr" id="h3" style="--c:#3b3f9c">
+ <div class="yh"><div class="yb">3<small>H</small></div><div><h3><span class="ms">Tahun 3 Hijrah</span><span class="en">Year 3 AH</span></h3><p class="meta"><span class="ms">Tahun ke-16 kenabian · umur baginda 56 · 625 M</span><span class="en">Year 16 of prophethood · his age 56 · 625 CE</span></p></div></div>
+ <section class="ev"><h4><span class="ms">Peristiwa</span><span class="en">Events</span></h4><ul>
+  <li><span class="ms">Perang Uhud.</span><span class="en">The Battle of Uhud.</span> <span class="sr"><span class="ms">(riwayat sirah yang masyhur)</span><span class="en">(well-known sirah reports)</span></span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+  <li><span class="ms">Dua kabilah Ansar, Bani Harithah dan Bani Salimah, hampir hilang semangat. Allah tetap menyebut: "Allah ialah Penolong mereka."</span><span class="en">Two clans of the Ansar, Banu Harithah and Banu Salimah, almost lost heart. Yet Allah said: "Allah is their Protector."</span> <span class="sr">(<span class="nb">al-Bukhari</span> 4558)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+  <li><span class="ms">Hamra' <span class="nb">al-Asad</span>: selepas Uhud, baginda ﷺ bertanya siapa mahu mengejar musuh. Tujuh puluh orang menyahut, antaranya Abu Bakar r.a. dan <span class="nb">al-Zubair</span> r.a.</span><span class="en">Hamra' <span class="nb">al-Asad</span>: after Uhud, he ﷺ asked who would go after the enemy. Seventy men answered, among them Abu Bakr and <span class="nb">al-Zubayr</span> (may Allah be pleased with them).</span> <span class="sr">(<span class="nb">al-Bukhari</span> 4077)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+ </ul></section>
+ <div class="ayat"><span class="ayref"><span class="ms">Ali 'Imran</span><span class="en">Al 'Imran</span> 3:122</span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+  <p class="ar">﴿إِذْ هَمَّتْ طَائِفَتَانِ مِنْكُمْ أَنْ تَفْشَلَا وَاللَّهُ وَلِيُّهُمَا وَعَلَى اللَّهِ فَلْيَتَوَكَّلِ الْمُؤْمِنُونَ﴾</p>
+  <p class="tr"><span class="ms">"Ketika dua golongan daripada kamu hampir hilang semangat, padahal Allah ialah Penolong mereka. Dan kepada Allah sahajalah orang beriman bertawakal." (terjemahan maksud)</span><span class="en">"When two groups among you almost lost heart, while Allah was their Protector. And in Allah let the believers put their trust."</span></p>
+  <p class="src"><span class="ms">Dikaitkan dengan peristiwa Uhud oleh Jabir r.a.: "Ayat ini turun tentang kami." (<span class="nb">al-Bukhari</span> 4558)</span><span class="en">Linked to Uhud by Jabir (may Allah be pleased with him): "This was revealed about us." (<span class="nb">al-Bukhari</span> 4558)</span></p></div>
+ <section class="surah"><h4><span class="ms">Surah yang dianggarkan turun</span><span class="en">Surahs estimated to be revealed</span> <span class="tag t-a"><span class="ms">Anggaran</span><span class="en">Estimate</span></span></h4>
+  <ul class="chips"><li><b>4</b><span class="nb">al-Nisa'</span></li><li><b>59</b><span class="ms"><span class="nb">al-Hasyr</span></span><span class="en"><span class="nb">al-Hashr</span></span></li><li><b>61</b><span class="nb">al-Saff</span></li></ul></section>
+ <div class="tdb"><span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+  <p><span class="ms">Dua kabilah yang hampir lemah itu tetap disebut "Allah Penolong mereka". Jika kita rasa lemah, jangan putus asa. Teruskan, selangkah demi selangkah.</span><span class="en">The two clans who almost gave up were still called "Allah is their Protector". If you feel weak, do not lose hope. Carry on, one small step at a time.</span></p>
+  <p class="amal"><span class="ms">Amalan: Apabila rasa lemah atau risau, ucapkan «<bdi class="ar">حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ</bdi>», kemudian buat satu perkara kecil yang boleh dibuat.</span><span class="en">Practice: When you feel weak or worried, say «<bdi class="ar">حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ</bdi>», then do one small thing you are able to do.</span></p></div>
+ <a class="more" href="kronologi-perang.html#uhud"><span class="ms">Baca kronologi penuh Perang Uhud →</span><span class="en">Read the full Uhud chronology →</span></a>
+ <a class="more" href="kronologi-perang.html#hamra"><span class="ms">Baca kronologi penuh Hamra' <span class="nb">al-Asad</span> →</span><span class="en">Read the full Hamra' <span class="nb">al-Asad</span> chronology →</span></a>
+</article>
+
+<!-- 4 H -->
+<article class="yr" id="h4" style="--c:#7a4a12">
+ <div class="yh"><div class="yb">4<small>H</small></div><div><h3><span class="ms">Tahun 4 Hijrah</span><span class="en">Year 4 AH</span></h3><p class="meta"><span class="ms">Tahun ke-17 kenabian · umur baginda 57 · 626 M</span><span class="en">Year 17 of prophethood · his age 57 · 626 CE</span></p></div></div>
+ <section class="ev"><h4><span class="ms">Peristiwa</span><span class="en">Events</span></h4><ul>
+  <li><span class="ms">Bani Nadir diusir dari Madinah. Apabila ditanya tentang surah <span class="nb">al-Hasyr</span>, Ibn 'Abbas r.a. berkata: "Sebutlah surah <span class="nb">al-Nadir</span>."</span><span class="en">Banu Nadir were expelled from Madinah. When asked about Surah <span class="nb">al-Hashr</span>, Ibn 'Abbas (may Allah be pleased with him) said: "Call it Surah <span class="nb">al-Nadir</span>."</span> <span class="sr">(<span class="nb">al-Bukhari</span> 4029)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+  <li><span class="ms">Peristiwa Bi'r Ma'unah: 70 orang sahabat yang digelar <span class="nb">al-qurra'</span> (pembaca <span class="nb">al-Quran</span>) dibunuh.</span><span class="en">Bi'r Ma'unah: 70 Companions known as <span class="nb">al-qurra'</span> (Qur'an reciters) were killed.</span> <span class="sr">(<span class="nb">al-Bukhari</span> 4088)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+ </ul></section>
+ <p class="note"><span class="ms">Tahun berbeza: peta meletakkan surah 59 pada 3 H. Tajuk bab <span class="nb">al-Bukhari</span> memetik <span class="nb">al-Zuhri</span> daripada 'Urwah: enam bulan selepas Badr, sebelum Uhud; Ibn Ishaq meletakkannya selepas Bi'r Ma'unah dan Uhud (<span class="nb">al-Bukhari</span> 5/88).</span><span class="en">Years differ: the map places surah 59 in 3 AH. <span class="nb">Al-Bukhari</span>'s chapter heading quotes <span class="nb">al-Zuhri</span> from 'Urwah: six months after Badr, before Uhud; Ibn Ishaq places it after Bi'r Ma'unah and Uhud (<span class="nb">al-Bukhari</span> 5/88).</span></p>
+ <div class="ayat"><span class="ayref"><span class="ms"><span class="nb">al-Hasyr</span></span><span class="en"><span class="nb">al-Hashr</span></span> 59:2</span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+  <p class="ar">﴿هُوَ الَّذِي أَخْرَجَ الَّذِينَ كَفَرُوا مِنْ أَهْلِ الْكِتَابِ مِنْ دِيَارِهِمْ لِأَوَّلِ الْحَشْرِ مَا ظَنَنْتُمْ أَنْ يَخْرُجُوا وَظَنُّوا أَنَّهُمْ مَانِعَتُهُمْ حُصُونُهُمْ مِنَ اللَّهِ فَأَتَاهُمُ اللَّهُ مِنْ حَيْثُ لَمْ يَحْتَسِبُوا وَقَذَفَ فِي قُلُوبِهِمُ الرُّعْبَ يُخْرِبُونَ بُيُوتَهُمْ بِأَيْدِيهِمْ وَأَيْدِي الْمُؤْمِنِينَ فَاعْتَبِرُوا يَاأُولِي الْأَبْصَارِ﴾</p>
+  <p class="tr"><span class="ms">"Dialah yang mengeluarkan orang kafir daripada Ahli Kitab dari kampung halaman mereka pada pengusiran yang pertama. Kamu tidak menyangka mereka akan keluar, dan mereka menyangka benteng mereka dapat melindungi mereka daripada Allah. Lalu Allah datang kepada mereka dari arah yang tidak mereka sangka, dan mencampakkan rasa takut ke dalam hati mereka. Mereka merobohkan rumah sendiri dengan tangan mereka dan tangan orang beriman. Maka ambillah pengajaran, wahai orang yang berpandangan." (terjemahan maksud)</span><span class="en">"It is He who drove out the disbelievers among the People of the Book from their homes at the first banishment. You did not think they would leave, and they thought their fortresses would protect them from Allah. But Allah came at them from where they did not expect, and cast fear into their hearts. They ruined their own houses with their own hands and the hands of the believers. So take a lesson, O people of insight."</span></p>
+  <p class="src"><span class="ms">Dipetik oleh <span class="nb">al-Bukhari</span> dalam bab "Hadith Bani Nadir" (5/88).</span><span class="en">Quoted by <span class="nb">al-Bukhari</span> in the chapter "The account of Banu Nadir" (5/88).</span></p></div>
+ <section class="surah"><h4><span class="ms">Surah yang dianggarkan turun</span><span class="en">Surahs estimated to be revealed</span> <span class="tag t-a"><span class="ms">Anggaran</span><span class="en">Estimate</span></span></h4>
+  <ul class="chips"><li><b>57</b><span class="nb">al-Hadid</span></li></ul></section>
+ <div class="tdb"><span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+  <p><span class="ms">"Mereka menyangka benteng mereka dapat melindungi mereka daripada Allah." Benteng kita mungkin wang, anak atau kesihatan. Bergantunglah kepada Allah dahulu, kemudian barulah kepada usaha.</span><span class="en">"They thought their fortresses would protect them from Allah." Our "fortresses" may be money, children or health. Rely on Allah first, then on the means.</span></p>
+  <p class="amal"><span class="ms">Amalan: Baca dan fahami tiga ayat terakhir surah <span class="nb">al-Hasyr</span> (59:22–24).</span><span class="en">Practice: Read and understand the last three verses of Surah <span class="nb">al-Hashr</span> (59:22–24).</span></p></div>
+</article>
+
+<!-- 5 H -->
+<article class="yr" id="h5" style="--c:#a3262a">
+ <div class="yh"><div class="yb">5<small>H</small></div><div><h3><span class="ms">Tahun 5 Hijrah</span><span class="en">Year 5 AH</span></h3><p class="meta"><span class="ms">Tahun ke-18 kenabian · umur baginda 58 · 627 M</span><span class="en">Year 18 of prophethood · his age 58 · 627 CE</span></p></div></div>
+ <section class="ev"><h4><span class="ms">Peristiwa</span><span class="en">Events</span></h4><ul>
+  <li><span class="ms">Perang Khandaq (<span class="nb">al-Ahzab</span>). 'Aisyah r.a. berkata ayat 33:10 berkenaan "hari Khandaq".</span><span class="en">The Battle of the Trench (<span class="nb">al-Ahzab</span>). 'A'ishah (may Allah be pleased with her) said verse 33:10 was about "the day of the Trench".</span> <span class="sr">(<span class="nb">al-Bukhari</span> 4103)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+  <li><span class="ms">Sejurus selepas <span class="nb">al-Ahzab</span>, berlaku peristiwa Bani Quraizah (disebut dalam 33:26–27).</span><span class="en">Straight after <span class="nb">al-Ahzab</span> came the event of Banu Qurayzah (mentioned in 33:26–27).</span> <span class="sr"><span class="ms">(riwayat sirah yang masyhur)</span><span class="en">(well-known sirah reports)</span></span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+  <li><span class="ms">Peristiwa fitnah terhadap 'Aisyah r.a. (<span class="nb">al-Ifk</span>). Allah menurunkan sepuluh ayat (24:11 dan seterusnya) membersihkan namanya. Abu Bakar r.a. pernah bersumpah tidak mahu membantu Mistah r.a. lagi. Selepas ayat 24:22 turun, beliau kembali membantunya.</span><span class="en">The slander against 'A'ishah (<span class="nb">al-Ifk</span>). Allah revealed ten verses (24:11 onwards) clearing her name. Abu Bakr (may Allah be pleased with him) had sworn to stop helping Mistah (may Allah be pleased with him). After verse 24:22 came, he resumed helping him.</span> <span class="sr">(<span class="nb">al-Bukhari</span>, Kitab <span class="nb">al-Tafsir</span>, 6/101)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+ </ul></section>
+ <p class="note"><span class="ms">Tahun berbeza: Musa bin 'Uqbah meletakkan Khandaq pada 4 H; peta mengikut 5 H. Bani <span class="nb">al-Mustaliq</span>: Ibn Ishaq meletakkannya pada 6 H, Musa bin 'Uqbah pada 4 H (dipetik <span class="nb">al-Bukhari</span> 5/115); peristiwa <span class="nb">al-Ifk</span> berlaku dalam perjalanan itu. Peta meletakkan surah <span class="nb">al-Nur</span> pada 6 H.</span><span class="en">Different years: Musa ibn 'Uqbah puts the Trench in 4 AH; the map follows 5 AH. Banu <span class="nb">al-Mustaliq</span>: Ibn Ishaq places it in 6 AH, Musa ibn 'Uqbah in 4 AH (quoted by <span class="nb">al-Bukhari</span> 5/115); the <span class="nb">al-Ifk</span> incident happened on that journey. The map places Surah <span class="nb">al-Nur</span> in 6 AH.</span></p>
+ <div class="ayat"><span class="ayref"><span class="nb">al-Ahzab</span> 33:10</span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+  <p class="ar">﴿إِذْ جَاءُوكُمْ مِنْ فَوْقِكُمْ وَمِنْ أَسْفَلَ مِنْكُمْ وَإِذْ زَاغَتِ الْأَبْصَارُ وَبَلَغَتِ الْقُلُوبُ الْحَنَاجِرَ وَتَظُنُّونَ بِاللَّهِ الظُّنُونَا﴾</p>
+  <p class="tr"><span class="ms">"Ketika mereka datang kepada kamu dari atas dan dari bawah kamu, ketika mata menjadi liar dan hati naik ke kerongkong, dan kamu menyangka bermacam-macam sangkaan terhadap Allah." (terjemahan maksud)</span><span class="en">"When they came at you from above you and from below you, when eyes grew wild and hearts reached the throats, and you began to think all kinds of thoughts about Allah."</span></p>
+  <p class="src"><span class="ms">Dikaitkan dengan hari Khandaq oleh 'Aisyah r.a. (<span class="nb">al-Bukhari</span> 4103).</span><span class="en">Linked to the day of the Trench by 'A'ishah (may Allah be pleased with her) (<span class="nb">al-Bukhari</span> 4103).</span></p></div>
+ <div class="ayat"><span class="ayref"><span class="nb">al-Nur</span> 24:22</span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+  <p class="ar">﴿وَلَا يَأْتَلِ أُولُو الْفَضْلِ مِنْكُمْ وَالسَّعَةِ أَنْ يُؤْتُوا أُولِي الْقُرْبَى وَالْمَسَاكِينَ وَالْمُهَاجِرِينَ فِي سَبِيلِ اللَّهِ وَلْيَعْفُوا وَلْيَصْفَحُوا أَلَا تُحِبُّونَ أَنْ يَغْفِرَ اللَّهُ لَكُمْ وَاللَّهُ غَفُورٌ رَحِيمٌ﴾</p>
+  <p class="tr"><span class="ms">"Janganlah orang yang mempunyai kelebihan dan keluasan rezeki di antara kamu bersumpah tidak mahu memberi kepada kaum kerabat, orang miskin dan orang yang berhijrah di jalan Allah. Hendaklah mereka memaafkan dan berlapang dada. Tidakkah kamu suka Allah mengampuni kamu? Allah Maha Pengampun, Maha Penyayang." (terjemahan maksud)</span><span class="en">"Let not those of you who have grace and wealth swear not to give to their relatives, the poor and those who emigrated in the way of Allah. Let them pardon and overlook. Do you not love that Allah should forgive you? Allah is Forgiving, Merciful."</span></p>
+  <p class="src"><span class="ms">Dalam hadith yang sama, Abu Bakar r.a. menjawab: "Bahkan (aku suka)!" lalu menyambung nafkahnya kepada Mistah (<span class="nb">al-Bukhari</span>, 6/101).</span><span class="en">In the same hadith, Abu Bakr answered: "Yes indeed (I love it)!" and resumed his support for Mistah (<span class="nb">al-Bukhari</span>, 6/101).</span></p></div>
+ <section class="surah"><h4><span class="ms">Surah yang dianggarkan turun</span><span class="en">Surahs estimated to be revealed</span> <span class="tag t-a"><span class="ms">Anggaran</span><span class="en">Estimate</span></span></h4>
+  <ul class="chips"><li><b>33</b><span class="nb">al-Ahzab</span></li><li><b>58</b><span class="nb">al-Mujadilah</span></li></ul></section>
+ <div class="tdb"><span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+  <p><span class="ms">Abu Bakar memaafkan orang yang melukai hati anaknya sendiri, dan kembali membantunya. Adakah saudara yang sudah lama kita tidak tegur?</span><span class="en">Abu Bakr forgave the man who had hurt his own daughter, and resumed helping him. Is there a relative we have not spoken to for a long time?</span></p>
+  <p class="amal"><span class="ms">Amalan: Telefon atau kirim sesuatu kepada saudara itu minggu ini.</span><span class="en">Practice: Phone that relative, or send them something, this week.</span></p></div>
+ <a class="more" href="kronologi-perang.html#khandaq"><span class="ms">Baca kronologi penuh Perang Khandaq →</span><span class="en">Read the full Trench chronology →</span></a>
+</article>
+
+<!-- 6 H -->
+<article class="yr" id="h6" style="--c:#3d5a73">
+ <div class="yh"><div class="yb">6<small>H</small></div><div><h3><span class="ms">Tahun 6 Hijrah</span><span class="en">Year 6 AH</span></h3><p class="meta"><span class="ms">Tahun ke-19 kenabian · umur baginda 59 · 628 M</span><span class="en">Year 19 of prophethood · his age 59 · 628 CE</span></p></div></div>
+ <section class="ev"><h4><span class="ms">Peristiwa</span><span class="en">Events</span></h4><ul>
+  <li><span class="ms">Perjanjian Hudaibiyah dan Bai'ah <span class="nb">al-Ridwan</span>.</span><span class="en">The Treaty of Hudaybiyah and the Pledge of <span class="nb">al-Ridwan</span>.</span> <span class="sr"><span class="ms">(riwayat sirah yang masyhur)</span><span class="en">(well-known sirah reports)</span></span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+  <li><span class="ms">Dalam satu perjalanan malam, surah <span class="nb">al-Fath</span> turun (<span class="nb">al-Bukhari</span> meletakkannya dalam bab Perang Hudaibiyah). Baginda ﷺ berkata kepada 'Umar r.a.: "Malam ini telah turun kepadaku satu surah yang lebih aku cintai daripada apa sahaja yang disinari matahari."</span><span class="en">On a night journey, Surah <span class="nb">al-Fath</span> was revealed (<span class="nb">al-Bukhari</span> places it in the chapter on Hudaybiyah). He ﷺ said to 'Umar (may Allah be pleased with him): "Tonight a surah was sent down to me that is dearer to me than everything the sun rises upon."</span> <span class="sr">(<span class="nb">al-Bukhari</span> 4177)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+ </ul></section>
+ <div class="ayat"><span class="ayref"><span class="nb">al-Fath</span> 48:1</span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+  <p class="ar">﴿إِنَّا فَتَحْنَا لَكَ فَتْحًا مُبِينًا﴾</p>
+  <p class="tr"><span class="ms">"Sesungguhnya Kami telah memberikan kepadamu kemenangan yang nyata." (terjemahan maksud)</span><span class="en">"Indeed, We have granted you a clear victory."</span></p>
+  <p class="src"><span class="ms">Dikaitkan dengan Hudaibiyah dalam bab "Perang Hudaibiyah", <span class="nb">al-Bukhari</span> (no. 4177).</span><span class="en">Linked to Hudaybiyah in the chapter "The Hudaybiyah expedition", <span class="nb">al-Bukhari</span> (no. 4177).</span></p></div>
+ <section class="surah"><h4><span class="ms">Surah yang dianggarkan turun</span><span class="en">Surahs estimated to be revealed</span> <span class="tag t-a"><span class="ms">Anggaran</span><span class="en">Estimate</span></span></h4>
+  <ul class="chips"><li><b>5</b><span class="nb">al-Ma'idah</span></li><li><b>24</b><span class="nb">al-Nur</span></li><li><b>48</b><span class="nb">al-Fath</span></li><li><b>60</b><span class="nb">al-Mumtahanah</span></li><li><b>63</b><span class="nb">al-Munafiqun</span></li></ul>
+  <p class="small"><span class="ms">Bagi <span class="nb">al-Ma'idah</span>, peta merujuk kepada bahagian awalnya; ayat 5:3 turun pada 10 H.</span><span class="en">For <span class="nb">al-Ma'idah</span>, the map means its first part; verse 5:3 came in 10 AH.</span></p></section>
+ <div class="tdb"><span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+  <p><span class="ms">Perjanjian itu nampak seperti kekalahan, tetapi Allah menamakannya "kemenangan yang nyata". Tidak semua yang terasa rugi itu benar-benar rugi.</span><span class="en">The treaty looked like a loss, yet Allah called it "a clear victory". Not everything that feels like a loss truly is one.</span></p>
+  <p class="amal"><span class="ms">Amalan: Bersabar dengan satu keputusan keluarga atau masjid yang kita kurang suka, dan doakan kebaikannya.</span><span class="en">Practice: Be patient with one family or masjid decision you do not like, and pray for good to come from it.</span></p></div>
+</article>
+
+<!-- 7 H -->
+<article class="yr" id="h7" style="--c:#5a6510">
+ <div class="yh"><div class="yb">7<small>H</small></div><div><h3><span class="ms">Tahun 7 Hijrah</span><span class="en">Year 7 AH</span></h3><p class="meta"><span class="ms">Tahun ke-20 kenabian · umur baginda 60 · 629 M</span><span class="en">Year 20 of prophethood · his age 60 · 629 CE</span></p></div></div>
+ <section class="ev"><h4><span class="ms">Peristiwa</span><span class="en">Events</span></h4><ul>
+  <li><span class="ms">Khaibar dibuka. Sebahagiannya dengan peperangan, sebahagiannya dengan perdamaian.</span><span class="en">Khaybar was opened, partly by fighting and partly by peace terms.</span> <span class="sr">(Tafsir Ibn Kathir 6/695)</span> <span class="tag t-r"><span class="ms">Riwayat sirah/tafsir</span><span class="en">Sirah/tafsir report</span></span></li>
+  <li><span class="ms">Ja'far r.a. dan kaum Muslimin dari Habsyah tiba di Khaibar.</span><span class="en">Ja'far (may Allah be pleased with him) and the Muslims from Abyssinia arrived at Khaybar.</span> <span class="sr">(Tafsir Ibn Kathir 6/695)</span> <span class="tag t-r"><span class="ms">Riwayat sirah/tafsir</span><span class="en">Sirah/tafsir report</span></span></li>
+  <li><span class="ms">Umrah <span class="nb">al-Qada'</span> pada bulan Zulkaedah: baginda ﷺ dan ahli Hudaibiyah ke Makkah untuk berumrah.</span><span class="en">'Umrat <span class="nb">al-Qada'</span> in Dhu <span class="nb">al-Qa'dah</span>: he ﷺ and the people of Hudaybiyah went to Makkah for 'umrah.</span> <span class="sr">(Tafsir Ibn Kathir 6/695)</span> <span class="tag t-r"><span class="ms">Riwayat sirah/tafsir</span><span class="en">Sirah/tafsir report</span></span></li>
+ </ul></section>
+ <div class="ayat"><span class="ayref"><span class="nb">al-Fath</span> 48:27</span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+  <p class="ar">﴿لَقَدْ صَدَقَ اللَّهُ رَسُولَهُ الرُّؤْيَا بِالْحَقِّ لَتَدْخُلُنَّ الْمَسْجِدَ الْحَرَامَ إِنْ شَاءَ اللَّهُ آمِنِينَ مُحَلِّقِينَ رُءُوسَكُمْ وَمُقَصِّرِينَ لَا تَخَافُونَ فَعَلِمَ مَا لَمْ تَعْلَمُوا فَجَعَلَ مِنْ دُونِ ذَلِكَ فَتْحًا قَرِيبًا﴾</p>
+  <p class="tr"><span class="ms">"Sesungguhnya Allah membenarkan mimpi Rasul-Nya dengan sebenarnya: kamu pasti akan memasuki Masjidil Haram, insya-Allah, dalam keadaan aman, bercukur kepala dan menggunting rambut, tanpa rasa takut. Allah mengetahui apa yang kamu tidak ketahui, lalu Dia memberikan sebelum itu satu kemenangan yang dekat." (terjemahan maksud)</span><span class="en">"Allah has truly fulfilled His Messenger's dream: you will surely enter the Sacred Mosque, if Allah wills, in safety, heads shaved or hair cut short, without fear. He knew what you did not know, and before that He gave you a near victory."</span></p>
+  <p class="src"><span class="ms">Dikaitkan dengan Umrah <span class="nb">al-Qada'</span> tahun 7 H oleh Ibn Kathir dalam tafsirnya (6/695).</span><span class="en">Linked to 'Umrat <span class="nb">al-Qada'</span> in 7 AH by Ibn Kathir in his tafsir (6/695).</span></p></div>
+ <section class="surah"><h4><span class="ms">Surah yang dianggarkan turun</span><span class="en">Surahs estimated to be revealed</span> <span class="tag t-a"><span class="ms">Anggaran</span><span class="en">Estimate</span></span></h4>
+  <ul class="chips"><li><b>66</b><span class="nb">al-Tahrim</span></li></ul></section>
+ <div class="tdb"><span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+  <p><span class="ms">Di Hudaibiyah mereka tidak dapat masuk ke Makkah. Setahun kemudian, janji Allah tertunai. Janji Allah tetap benar, walaupun datangnya lambat.</span><span class="en">At Hudaybiyah they could not enter Makkah. A year later, Allah's promise came true. Allah's promise is always true, even when it comes late.</span></p>
+  <p class="amal"><span class="ms">Amalan: Teruskan satu doa yang sudah lama kita pohon, dan bersangka baik kepada Allah.</span><span class="en">Practice: Keep making one du'a you have asked for a long time, and think well of Allah.</span></p></div>
+</article>
+
+<!-- 8 H -->
+<article class="yr" id="h8" style="--c:#7b2d7b">
+ <div class="yh"><div class="yb">8<small>H</small></div><div><h3><span class="ms">Tahun 8 Hijrah</span><span class="en">Year 8 AH</span></h3><p class="meta"><span class="ms">Tahun ke-21 kenabian · umur baginda 61 · 630 M</span><span class="en">Year 21 of prophethood · his age 61 · 630 CE</span></p></div></div>
+ <section class="ev"><h4><span class="ms">Peristiwa</span><span class="en">Events</span></h4><ul>
+  <li><span class="ms">Perang Mu'tah.</span><span class="en">The Battle of Mu'tah.</span> <span class="sr"><span class="ms">(riwayat sirah yang masyhur)</span><span class="en">(well-known sirah reports)</span></span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+  <li><span class="ms">Fathu Makkah. Baginda ﷺ masuk ke Makkah. Di sekeliling Kaabah ada 360 berhala. Baginda mencucuk berhala-berhala itu dengan kayu di tangannya sambil membaca: "Telah datang kebenaran dan lenyaplah kebatilan."</span><span class="en">The Opening of Makkah. He ﷺ entered Makkah. Around the Ka'bah were 360 idols. He kept striking at them with a stick in his hand, reciting: "The truth has come and falsehood has vanished."</span> <span class="sr">(<span class="nb">al-Bukhari</span> 4287)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+  <li><span class="ms">Perang Hunain. Kaum Muslimin kagum dengan bilangan mereka yang ramai, tetapi bilangan itu tidak membantu. Ramai yang berundur, kecuali sedikit yang tetap bersama baginda ﷺ.</span><span class="en">The Battle of Hunayn. The Muslims were pleased with their large numbers, but numbers did not help them. Many fell back, except a few who stayed with him ﷺ.</span> <span class="sr">(Tafsir Ibn Kathir 4/265)</span> <span class="tag t-r"><span class="ms">Riwayat sirah/tafsir</span><span class="en">Sirah/tafsir report</span></span></li>
+ </ul></section>
+ <div class="ayat"><span class="ayref"><span class="nb">al-Isra'</span> 17:81</span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+  <p class="ar">﴿وَقُلْ جَاءَ الْحَقُّ وَزَهَقَ الْبَاطِلُ إِنَّ الْبَاطِلَ كَانَ زَهُوقًا﴾</p>
+  <p class="tr"><span class="ms">"Dan katakanlah: Telah datang kebenaran dan lenyaplah kebatilan. Sesungguhnya kebatilan itu pasti lenyap." (terjemahan maksud)</span><span class="en">"And say: The truth has come and falsehood has vanished. Falsehood is bound to vanish."</span></p>
+  <p class="src"><span class="ms">Dibaca oleh baginda ﷺ pada hari Fathu Makkah (<span class="nb">al-Bukhari</span> 4287). Ayat ini ayat Makkiyyah; ia tidak turun pada tahun 8 H.</span><span class="en">Recited by him ﷺ on the day Makkah was opened (<span class="nb">al-Bukhari</span> 4287). This is a Makkan verse; it was not revealed in 8 AH.</span></p></div>
+ <div class="ayat"><span class="ayref"><span class="nb">al-Tawbah</span> 9:25</span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+  <p class="ar">﴿لَقَدْ نَصَرَكُمُ اللَّهُ فِي مَوَاطِنَ كَثِيرَةٍ وَيَوْمَ حُنَيْنٍ إِذْ أَعْجَبَتْكُمْ كَثْرَتُكُمْ فَلَمْ تُغْنِ عَنْكُمْ شَيْئًا وَضَاقَتْ عَلَيْكُمُ الْأَرْضُ بِمَا رَحُبَتْ ثُمَّ وَلَّيْتُمْ مُدْبِرِينَ﴾</p>
+  <p class="tr"><span class="ms">"Sesungguhnya Allah telah menolong kamu di banyak medan, dan pada hari Hunain, ketika kamu kagum dengan bilangan kamu yang ramai. Tetapi bilangan itu tidak berguna sedikit pun kepada kamu. Bumi yang luas terasa sempit, kemudian kamu berundur ke belakang." (terjemahan maksud)</span><span class="en">"Allah has helped you on many battlefields, and on the day of Hunayn, when your great numbers pleased you. But they did not help you at all. The wide earth felt narrow to you, and then you turned back in retreat."</span></p>
+  <p class="src"><span class="ms">Dikaitkan dengan Perang Hunain oleh ayat itu sendiri; huraian Ibn Kathir dalam tafsirnya (4/265).</span><span class="en">Linked to Hunayn by the verse itself; explained by Ibn Kathir in his tafsir (4/265).</span></p></div>
+ <section class="surah"><h4><span class="ms">Surah yang dianggarkan turun</span><span class="en">Surahs estimated to be revealed</span> <span class="tag t-a"><span class="ms">Anggaran</span><span class="en">Estimate</span></span></h4>
+  <p class="small"><span class="ms">Tiada surah ditandakan untuk tahun ini dalam peta.</span><span class="en">No surah is marked for this year on the map.</span></p></section>
+ <div class="tdb"><span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+  <p><span class="ms">Di Hunain, bilangan yang ramai tidak menolong. Jangan bangga dengan banyaknya harta, anak atau umur. Kekuatan sebenar datang daripada Allah.</span><span class="en">At Hunayn, being many did not help. Do not take pride in much wealth, many children or long years. True strength comes from Allah.</span></p>
+  <p class="amal"><span class="ms">Amalan: Mulakan setiap kerja dengan "Bismillah" dan "<i>La hawla wa la quwwata illa billah</i>".</span><span class="en">Practice: Begin every task with "Bismillah" and "<i>La hawla wa la quwwata illa billah</i>".</span></p></div>
+</article>
+
+<!-- 9 H -->
+<article class="yr" id="h9" style="--c:#1f3f6b">
+ <div class="yh"><div class="yb">9<small>H</small></div><div><h3><span class="ms">Tahun 9 Hijrah</span><span class="en">Year 9 AH</span></h3><p class="meta"><span class="ms">Tahun ke-22 kenabian · umur baginda 62 · 631 M</span><span class="en">Year 22 of prophethood · his age 62 · 631 CE</span></p></div></div>
+ <section class="ev"><h4><span class="ms">Peristiwa</span><span class="en">Events</span></h4><ul>
+  <li><span class="ms">Perang Tabuk. Ka'b bin Malik r.a. dan dua orang sahabat lagi tertinggal tanpa uzur. Ka'b berkata benar, lalu Allah menerima taubat mereka (9:118).</span><span class="en">The Tabuk expedition. Ka'b ibn Malik and two other Companions (may Allah be pleased with them) stayed behind without excuse. Ka'b told the truth, and Allah accepted their repentance (9:118).</span> <span class="sr">(<span class="nb">al-Bukhari</span> 4418)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+  <li><span class="ms">Tahun rombongan (delegasi). Ketika rombongan Bani Tamim datang, Abu Bakar r.a. dan 'Umar r.a. meninggikan suara. Lalu turun ayat 49:2.</span><span class="en">The Year of Delegations. When the delegation of Banu Tamim came, Abu Bakr and 'Umar (may Allah be pleased with them) raised their voices. Then verse 49:2 was revealed.</span> <span class="sr">(<span class="nb">al-Bukhari</span> 4845)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+  <li><span class="ms">Abu Bakar r.a. memimpin haji; diumumkan bahawa selepas tahun itu tiada musyrik boleh berhaji.</span><span class="en">Abu Bakr led the Hajj; it was announced that after that year no polytheist would perform Hajj.</span> <span class="sr">(<span class="nb">al-Bukhari</span> 6/64)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+ </ul></section>
+ <div class="ayat"><span class="ayref"><span class="nb">al-Tawbah</span> 9:118</span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+  <p class="ar">﴿وَعَلَى الثَّلَاثَةِ الَّذِينَ خُلِّفُوا حَتَّى إِذَا ضَاقَتْ عَلَيْهِمُ الْأَرْضُ بِمَا رَحُبَتْ وَضَاقَتْ عَلَيْهِمْ أَنْفُسُهُمْ وَظَنُّوا أَنْ لَا مَلْجَأَ مِنَ اللَّهِ إِلَّا إِلَيْهِ ثُمَّ تَابَ عَلَيْهِمْ لِيَتُوبُوا إِنَّ اللَّهَ هُوَ التَّوَّابُ الرَّحِيمُ﴾</p>
+  <p class="tr"><span class="ms">"Dan (Allah menerima taubat) tiga orang yang ditangguhkan, hingga bumi yang luas terasa sempit bagi mereka, dan diri mereka juga terasa sempit. Mereka yakin tiada tempat lari daripada Allah kecuali kepada-Nya. Kemudian Allah menerima taubat mereka supaya mereka bertaubat. Sesungguhnya Allah Maha Penerima taubat, Maha Penyayang." (terjemahan maksud)</span><span class="en">"And (Allah forgave) the three who were left behind, until the wide earth felt narrow to them and their own selves felt narrow, and they knew there was no refuge from Allah except in Him. Then He turned to them so that they might repent. Allah is the Accepter of repentance, the Merciful."</span></p>
+  <p class="src"><span class="ms">Dikaitkan dengan Ka'b bin Malik r.a. dalam kisahnya sendiri, <span class="nb">al-Bukhari</span>, Kitab <span class="nb">al-Maghazi</span>, no. 4418 (6/3).</span><span class="en">Linked to Ka'b ibn Malik (may Allah be pleased with him) in his own account, <span class="nb">al-Bukhari</span>, Book of Expeditions, no. 4418 (6/3).</span></p></div>
+ <section class="surah"><h4><span class="ms">Surah yang dianggarkan turun</span><span class="en">Surahs estimated to be revealed</span> <span class="tag t-a"><span class="ms">Anggaran</span><span class="en">Estimate</span></span></h4>
+  <ul class="chips"><li><b>9</b><span class="nb">al-Tawbah</span></li><li><b>49</b><span class="nb">al-Hujurat</span></li></ul></section>
+ <div class="tdb"><span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+  <p><span class="ms">Ka'b berkata benar walaupun pahit, dan Allah menerima taubatnya. Tidak pernah terlambat untuk kembali kepada Allah.</span><span class="en">Ka'b told the truth even though it was hard, and Allah accepted his repentance. It is never too late to return to Allah.</span></p>
+  <p class="amal"><span class="ms">Amalan: Beristighfar 100 kali sehari.</span><span class="en">Practice: Say istighfar 100 times a day.</span></p></div>
+</article>
+
+<!-- 10 H -->
+<article class="yr" id="h10" style="--c:#0f3d36">
+ <div class="yh"><div class="yb">10<small>H</small></div><div><h3><span class="ms">Tahun 10 Hijrah</span><span class="en">Year 10 AH</span></h3><p class="meta"><span class="ms">Tahun ke-23 kenabian · umur baginda 63 · 632 M</span><span class="en">Year 23 of prophethood · his age 63 · 632 CE</span></p></div></div>
+ <section class="ev"><h4><span class="ms">Peristiwa</span><span class="en">Events</span></h4><ul>
+  <li><span class="ms">Hajjatul Wada' (Haji Perpisahan).</span><span class="en">The Farewell Hajj.</span> <span class="sr"><span class="ms">(riwayat sirah yang masyhur)</span><span class="en">(well-known sirah reports)</span></span> <span class="tag t-r"><span class="ms">Riwayat sirah</span><span class="en">Sirah report</span></span></li>
+  <li><span class="ms">Ayat "Pada hari ini Aku sempurnakan agama kamu" (5:3) turun ketika baginda ﷺ berdiri di Arafah, pada hari Jumaat.</span><span class="en">The verse "This day I have perfected your religion" (5:3) was revealed while he ﷺ stood at 'Arafah, on a Friday.</span> <span class="sr">(<span class="nb">al-Bukhari</span> 45)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+  <li><span class="ms">Surah <span class="nb">al-Nasr</span>: Ibn 'Abbas r.a. menjelaskan ia tanda ajal Rasulullah ﷺ sudah dekat.</span><span class="en">Surah <span class="nb">al-Nasr</span>: Ibn 'Abbas (may Allah be pleased with him) explained it as a sign that the Messenger's ﷺ death was near.</span> <span class="sr">(<span class="nb">al-Bukhari</span> 4294)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+ </ul></section>
+ <div class="ayat"><span class="ayref"><span class="nb">al-Ma'idah</span> 5:3</span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+  <p class="ar">﴿...الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ وَأَتْمَمْتُ عَلَيْكُمْ نِعْمَتِي وَرَضِيتُ لَكُمُ الْإِسْلَامَ دِينًا...﴾</p>
+  <p class="tr"><span class="ms">"...Pada hari ini Aku telah sempurnakan bagi kamu agama kamu, Aku cukupkan nikmat-Ku kepada kamu, dan Aku redha Islam menjadi agama kamu..." (terjemahan maksud)</span><span class="en">"...This day I have perfected your religion for you, completed My favour upon you, and chosen Islam as your religion..."</span></p>
+  <p class="src"><span class="ms">Dikaitkan dengan hari Arafah oleh 'Umar bin <span class="nb">al-Khattab</span> r.a. (<span class="nb">al-Bukhari</span> 45).</span><span class="en">Linked to the day of 'Arafah by 'Umar ibn <span class="nb">al-Khattab</span> (may Allah be pleased with him) (<span class="nb">al-Bukhari</span> 45).</span></p></div>
+ <section class="surah"><h4><span class="ms">Surah yang dianggarkan turun</span><span class="en">Surahs estimated to be revealed</span> <span class="tag t-a"><span class="ms">Anggaran</span><span class="en">Estimate</span></span></h4>
+  <ul class="chips"><li><b>110</b><span class="nb">al-Nasr</span></li></ul></section>
+ <div class="tdb"><span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+  <p><span class="ms">Selepas kejayaan yang paling besar, Allah menyuruh bertasbih dan beristighfar. Semakin meningkat usia, semakin banyak kita patut bertasbih dan memohon ampun.</span><span class="en">After the greatest success, Allah commanded glorification and seeking forgiveness. The older we grow, the more we should glorify Allah and ask His forgiveness.</span></p>
+  <p class="amal"><span class="ms">Amalan: Perbanyakkan «<bdi class="ar">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ</bdi>».</span><span class="en">Practice: Say often «<bdi class="ar">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ</bdi>».</span></p></div>
+</article>
+
+<!-- 11 H: wafat -->
+<article class="yr" id="wafat" style="--c:#3a3a3a">
+ <div class="yh"><div class="yb">11<small>H</small></div><div><h3><span class="ms">Tahun 11 Hijrah: Baginda ﷺ Wafat</span><span class="en">Year 11 AH: His Passing ﷺ</span></h3><p class="meta"><span class="ms">Umur baginda 63 · 632 M</span><span class="en">His age 63 · 632 CE</span></p></div></div>
+ <section class="ev"><h4><span class="ms">Peristiwa</span><span class="en">Events</span></h4><ul>
+  <li><span class="ms">Rasulullah ﷺ wafat. Para sahabat sangat terkejut dan sedih; 'Umar r.a. sukar menerimanya.</span><span class="en">The Messenger of Allah ﷺ passed away. The Companions were shocked and grieved; 'Umar (may Allah be pleased with him) found it hard to accept.</span> <span class="sr">(<span class="nb">al-Bukhari</span> 4454)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+  <li><span class="ms">Abu Bakar r.a. menenangkan orang ramai: "Sesiapa yang menyembah Muhammad, Muhammad telah wafat. Sesiapa yang menyembah Allah, «<bdi class="ar">فَإِنَّ اللهَ حَيٌّ لَا يَمُوتُ</bdi>» (Allah Maha Hidup, tidak mati)." Lalu beliau membaca ayat 3:144.</span><span class="en">Abu Bakr (may Allah be pleased with him) steadied the people: "Whoever worshipped Muhammad, Muhammad has died. Whoever worships Allah, «<bdi class="ar">فَإِنَّ اللهَ حَيٌّ لَا يَمُوتُ</bdi>» (Allah is Ever-Living and does not die)." Then he recited verse 3:144.</span> <span class="sr">(<span class="nb">al-Bukhari</span> 4454)</span> <span class="tag t-s"><span class="ms">Hadith sahih</span><span class="en">Sahih hadith</span></span></li>
+ </ul></section>
+ <p class="note"><span class="ms">Peta meletakkan "Kewafatan" bersama 10 H, kerana tahun 10 H / 632 M bersambung hingga awal 11 H. Di sini kami tunjukkan dalam kad tersendiri.</span><span class="en">The map shows "His passing" with 10 AH, because the year 10 AH / 632 CE runs into early 11 AH. Here we show it in its own card.</span></p>
+ <div class="ayat"><span class="ayref"><span class="ms">Ali 'Imran</span><span class="en">Al 'Imran</span> 3:144</span> <span class="tag t-q"><span class="ms">Ayat</span><span class="en">Verse</span></span>
+  <p class="ar">﴿وَمَا مُحَمَّدٌ إِلَّا رَسُولٌ قَدْ خَلَتْ مِنْ قَبْلِهِ الرُّسُلُ أَفَإِنْ مَاتَ أَوْ قُتِلَ انْقَلَبْتُمْ عَلَى أَعْقَابِكُمْ وَمَنْ يَنْقَلِبْ عَلَى عَقِبَيْهِ فَلَنْ يَضُرَّ اللَّهَ شَيْئًا وَسَيَجْزِي اللَّهُ الشَّاكِرِينَ﴾</p>
+  <p class="tr"><span class="ms">"Muhammad itu hanyalah seorang Rasul. Sebelumnya telah berlalu rasul-rasul. Jika dia wafat atau terbunuh, adakah kamu akan berpaling ke belakang? Sesiapa yang berpaling ke belakang, dia tidak memudaratkan Allah sedikit pun. Dan Allah akan membalas orang yang bersyukur." (terjemahan maksud)</span><span class="en">"Muhammad is only a Messenger; Messengers have passed away before him. If he dies or is killed, will you turn back on your heels? Whoever turns back will not harm Allah at all. And Allah will reward the grateful."</span></p>
+  <p class="src"><span class="ms">Dibaca oleh Abu Bakar r.a. pada hari kewafatan; semua orang lalu turut membacanya (<span class="nb">al-Bukhari</span> 4454). Ayat ini turun ketika Uhud (3 H) (Tafsir Ibn Kathir 2/430).</span><span class="en">Recited by Abu Bakr (may Allah be pleased with him) on the day of the passing; then everyone began reciting it (<span class="nb">al-Bukhari</span> 4454). The verse was revealed at Uhud (3 AH) (Tafsir Ibn Kathir 2/430).</span></p></div>
+ <div class="tdb"><span class="tag t-t"><span class="ms">Tadabbur</span><span class="en">Reflection</span></span>
+  <p><span class="ms">Allah Maha Hidup, tidak mati. Setiap orang yang kita sayangi akan pergi, tetapi Allah tetap ada. Ikatlah hati kepada Allah, dan bersedialah untuk bertemu dengan-Nya.</span><span class="en">Allah is Ever-Living and does not die. Everyone we love will leave us, but Allah remains. Tie your heart to Allah, and prepare to meet Him.</span></p>
+  <p class="amal"><span class="ms">Amalan: Selesaikan hutang, tulis wasiat, berdamai dengan keluarga, dan perbanyakkan selawat ke atas Nabi ﷺ, terutama pada hari Jumaat.</span><span class="en">Practice: Settle your debts, write your will, make peace with your family, and send blessings on the Prophet ﷺ often, especially on Fridays.</span></p></div>
+</article>
+
+</div></section>
+<section class="band" id="pelajaran"><div class="in">
+ <h2><span class="ms">Objektif &amp; Pengajaran 23 Tahun</span><span class="en">Objectives &amp; Lessons of the 23 Years</span></h2>
+ <p><span class="tag t-t"><span class="ms">Pengajaran (tadabbur)</span><span class="en">Lessons (reflection)</span></span></p>
+ <p class="ms"><b>Objektif:</b> Selepas membaca, kita dapat (1) menyebut urutan tahun-tahun utama sirah dari wahyu pertama hingga wafat Rasulullah ﷺ, (2) mengaitkan sebahagian peristiwa dengan ayat <span class="nb">al-Quran</span> yang berkaitan, dan (3) membezakan ayat, hadith sahih, riwayat sirah dan anggaran tahun turunnya surah.</p>
+ <p class="en"><b>Objectives:</b> After reading, we can (1) recall the order of the main years of the sirah from the first revelation to the passing of the Messenger ﷺ, (2) link some events to the verses associated with them, and (3) tell apart a verse, a sahih hadith, a sirah report and an estimated year of revelation.</p>
+ <p class="ms">Selaras dengan visi AtTartil — "Where Qur'anic Knowledge Transforms Lives" — kita membaca sirah bukan sekadar sejarah, tetapi untuk membawa ayat-ayatnya ke dalam hidup kita hari ini.</p>
+ <p class="en">In line with AtTartil's vision — "Where Qur'anic Knowledge Transforms Lives" — we read the sirah not merely as history, but to carry its verses into our lives today.</p>
+ <div class="grid">
+  <div class="les"><b><span class="ms">1. Akar sebelum cabang</span><span class="en">1. Roots before branches</span></b><span class="ms">Tiga belas tahun di Makkah menanam iman dan akhlak; sepuluh tahun di Madinah membina masyarakat. Seperti pohon dalam 14:24, cabang hanya teguh jika akarnya teguh.</span><span class="en">Thirteen years in Makkah planted faith and character; ten years in Madinah built a community. Like the tree in 14:24, branches are only firm if the roots are firm.</span></div>
+  <div class="les"><b><span class="ms">2. Al-Quran turun bersama kehidupan</span><span class="en">2. The Qur'an came down alongside life</span></b><span class="ms">Ayat turun beransur-ansur, sebahagiannya menjawab peristiwa yang sedang berlaku. Membaca ayat bersama peristiwanya menjadikan ayat itu hidup dan mudah diingat.</span><span class="en">Verses came down gradually, some answering events as they happened. Reading a verse with its event makes it vivid and easier to remember.</span></div>
+  <div class="les"><b><span class="ms">3. Sabar dahulu, kemenangan kemudian</span><span class="en">3. Patience first, victory later</span></b><span class="ms">Penindasan, pemulauan dan kehilangan orang tersayang di Makkah datang sebelum Hijrah dan kemenangan di Madinah. Ujian bukan tanda Allah meninggalkan kita.</span><span class="en">Persecution, boycott and the loss of loved ones in Makkah came before the Hijrah and the victories in Madinah. Trials are not a sign that Allah has left us.</span></div>
+  <div class="les"><b><span class="ms">4. Usia bukan penghalang</span><span class="en">4. Age is no barrier</span></b><span class="ms">Wahyu pertama turun ketika baginda berumur 40 tahun, dan Hijrah, pembinaan masyarakat Madinah hingga Fathu Makkah berlaku selepas baginda berumur 50. Tidak pernah terlambat untuk belajar dan beramal.</span><span class="en">The first revelation came when he was 40, and the Hijrah, the building of the Madinah community and the Opening of Makkah all came after he was 50. It is never too late to learn and to act.</span></div>
+  <div class="les"><b><span class="ms">5. Sirah berakhir, ajaran berterusan</span><span class="en">5. The life ended; the teaching continues</span></b><span class="ms">Baginda wafat, tetapi <span class="nb">al-Quran</span> dan sunnah kekal bersama kita. Kasih kepada baginda diterjemahkan dengan mengikuti ajarannya.</span><span class="en">He passed away, but the Qur'an and the Sunnah remain with us. Love for him is shown by following his teaching.</span></div>
+ </div>
+</div></section>
+
+<section class="band" id="soalan" style="background:var(--card)"><div class="in">
+ <h2><span class="ms">Soalan Perbincangan</span><span class="en">Discussion Questions</span></h2>
+ <ol>
+  <li><span class="ms">Tahun manakah yang paling menyentuh hati anda, dan mengapa?</span><span class="en">Which year touches your heart the most, and why?</span></li>
+  <li><span class="ms">Apakah persamaan antara "tahun dukacita" Rasulullah ﷺ dengan ujian dalam hidup kita?</span><span class="en">What do the Messenger's ﷺ "year of sorrow" and the trials in our own lives have in common?</span></li>
+  <li><span class="ms">Mengapa penting kita tahu bahawa tahun turunnya surah ialah anggaran, bukan kepastian?</span><span class="en">Why does it matter that the year a surah was revealed is an estimate, not a certainty?</span></li>
+  <li><span class="ms">Surah manakah dalam senarai yang sudah anda hafal? Pada tahun manakah ia dianggarkan turun?</span><span class="en">Which surahs in the lists have you memorised? In which year are they estimated to have been revealed?</span></li>
+ </ol>
+</div></section>
+
+<section class="band dark" id="muhasabah"><div class="in">
+ <h2>Muhasabah</h2>
+ <p class="muh"><span class="ms">"Jika baginda ﷺ bersabar 13 tahun di Makkah sebelum melihat kelapangan, sejauh mana kesabaranku dalam ujian yang jauh lebih kecil? Dan apakah bekas sirah ini dalam solat, akhlak dan keluargaku?"</span><span class="en">"If he ﷺ was patient for 13 years in Makkah before seeing relief, how patient am I in trials far smaller? And what mark does this sirah leave on my prayer, my character and my family?"</span></p>
+ <span class="tag" style="color:#e2bf72;border-color:#e2bf72"><span class="ms">Tadabbur peribadi, bukan tafsir atau fatwa</span><span class="en">Personal reflection, not tafsir or fatwa</span></span>
+</div></section>
+
+<section class="band" id="tindakan"><div class="in">
+ <h2><span class="ms">Tindakan Praktikal</span><span class="en">Practical Actions</span></h2>
+ <ol>
+  <li><span class="ms">Baca satu kad tahun setiap hari selama 25 hari, bersama keluarga jika boleh.</span><span class="en">Read one year card a day for 25 days, with your family if possible.</span></li>
+  <li><span class="ms">Pilih satu surah pendek daripada senarai tahun-tahun awal Makkah, dan baca maknanya minggu ini.</span><span class="en">Choose one short surah from the early Makkan years and read its meaning this week.</span></li>
+  <li><span class="ms">Ceritakan satu peristiwa sirah kepada cucu atau anak, bersama ayat yang berkaitan.</span><span class="en">Tell one event of the sirah to a grandchild or child, together with its verse.</span></li>
+  <li><span class="ms">Perbanyakkan selawat ke atas Nabi ﷺ setiap hari.</span><span class="en">Send blessings upon the Prophet ﷺ often every day.</span></li>
+ </ol>
+</div></section>
+
+<section class="band" id="rujukan" style="background:var(--card)"><div class="in">
+ <h2><span class="ms">Rujukan</span><span class="en">References</span></h2>
+ <ul class="refs">
+  <li><i>Peta Sirah Surah</i> — <span class="ms">peta bercetak, berdasarkan pandangan Abu <span class="nb">al-A'la</span> <span class="nb">al-Maududi</span> r.h. (fasa dakwah Makkah dan anggaran tahun turunnya surah).</span><span class="en">printed map, based on the view of Abu <span class="nb">al-A'la</span> <span class="nb">al-Mawdudi</span> (stages of the Makkan call and estimated years of revelation).</span></li>
+  <li><span class="nb">al-Quran</span> <span class="nb">al-Karim</span> — <span class="ms">teks ayat daripada <span class="nb">al-Maktabah</span> <span class="nb">al-Shamela</span> (riwayat Hafs).</span><span class="en">verse text from <span class="nb">al-Maktabah</span> <span class="nb">al-Shamela</span> (Hafs reading).</span></li>
+  <li><span class="nb">al-Bukhari</span>, <i>Sahih <span class="nb">al-Bukhari</span></i>, ed. <span class="nb">al-Sultaniyyah</span>.</li>
+  <li>Muslim, <i>Sahih Muslim</i>, tahqiq Muhammad Fu'ad 'Abd <span class="nb">al-Baqi</span>.</li>
+  <li>Ibn Hisham, <i><span class="nb">al-Sirah</span> <span class="nb">al-Nabawiyyah</span></i>, tahqiq <span class="nb">al-Saqqa</span> et al.</li>
+  <li>Ibn Kathir, <i>Tafsir <span class="nb">al-Quran</span> <span class="nb">al-'Azim</span></i> (ed. Ibn <span class="nb">al-Jawzi</span>); <i><span class="nb">al-Bidayah</span> wa <span class="nb">al-Nihayah</span></i>.</li>
+  <li>Safiyy <span class="nb">al-Rahman</span> <span class="nb">al-Mubarakfuri</span>, <i><span class="nb">al-Rahiq</span> <span class="nb">al-Makhtum</span></i>.</li>
+ </ul>
+ <p class="small"><span class="ms">Nombor jilid/halaman di setiap kad mengikut edisi dalam <span class="nb">al-Maktabah</span> <span class="nb">al-Shamela</span>; halaman mungkin berbeza dalam cetakan lain. Halaman berkaitan: <a href="kronologi-perang.html">Kronologi Peperangan Mengikut Ayat</a> · <a href="kronologi-taif.html">Kronologi Perjalanan ke Taif</a>.</span><span class="en">Volume/page numbers on each card follow the editions in <span class="nb">al-Maktabah</span> <span class="nb">al-Shamela</span>; pages may differ in other printings. Related pages: <a href="kronologi-perang.html">Battles Chronology by Verse</a> · <a href="kronologi-taif.html">The Journey to Ta'if</a>.</span></p>
+</div></section>
+
+<footer class="band"><div class="in">
+ <p class="vis">"Where Qur'anic Knowledge Transforms Lives."</p>
+ <p><span class="ms">AtTartil Quranic Institute · Singapura</span><span class="en">AtTartil Quranic Institute · Singapore</span></p>
+ <p><span class="ms">Bahan pembelajaran — sila rujuk guru dan ulama yang berkelayakan untuk huraian lanjut.</span><span class="en">Learning material — please refer to qualified teachers and scholars for further explanation.</span></p>
+</div></footer>
+</div>
+</body>
+</html>
