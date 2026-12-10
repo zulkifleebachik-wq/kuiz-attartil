@@ -228,6 +228,17 @@ body a.sh:focus-visible,body a.qr:focus-visible,body a.ext:focus-visible{outline
 .kini{margin:14px 0 0;padding:10px 14px;border:2px dashed light-dark(#0f5f63,#86d3d6);border-radius:12px;background:light-dark(#f1f9f9,#13292a);line-height:1.7}
 .kini b{color:light-dark(#0f5f63,#86d3d6);margin-right:6px}
 @media print{body a.sh::after,body a.qr::after,body a.ext::after{content:none}body a.sh,body a.qr,body a.ext{padding:0}}
+/* R5: kotak pembuka 14:24 — rujukan dan panel nas, tafsir, balaghah */
+.ayah14 .r14{font-size:18px;white-space:nowrap}
+.ayah14 a.qr,.ayah14 a.sh{color:#fff}
+.jc.ay14d{--c:#8a5a12;color-scheme:dark;margin:12px 0 4px;background:rgba(0,0,0,.24)}
+.jc.ay14d>ol{padding:12px 12px 4px}
+.jc.ay14d>ol>li{color:#fff}
+.jc.ay14d .sr{color:#e6f2ee}
+.jc.ay14d>ol>li:first-child bdi.ar{display:block;text-align:right;margin:4px 0}
+.jc.ay14d>summary:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+@media (max-width:420px){.jc.ay14d{margin-left:-10px;margin-right:-10px}.jc.ay14d>ol{padding:10px 8px 4px}.jc.ay14d>ol>li{padding-left:40px}}
+@media print{.jc.ay14d:not([open]){display:none}}
 /* Sub-pages (Bahagian 6 and 7 as separate pages): part line and links in the header */
 header .part{font-size:19px;font-weight:700;color:#fff6dd;margin:8px 0 0}
 header .sub{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
